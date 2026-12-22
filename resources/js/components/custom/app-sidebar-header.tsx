@@ -2,7 +2,7 @@ import { Breadcrumbs } from '@/components/custom/breadcrumbs';
 import { NavUser } from '@/components/custom/nav-user';
 import { NotificationBell } from '@/components/custom/notification-bell';
 import { ThemeToggle } from '@/components/custom/theme-toggle';
-import { SidebarTrigger } from '@/components/ui/sidebar';
+import { SidebarTrigger } from '@/components/custom/ui/sidebar';
 import type { BreadcrumbItem as BreadcrumbItemType } from '@/types';
 
 export function AppSidebarHeader({ breadcrumbs = [] }: { breadcrumbs?: BreadcrumbItemType[] }) {

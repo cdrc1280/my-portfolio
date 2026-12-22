@@ -7,8 +7,8 @@ export function EngagementTypes({ types, startingRate }: { types: TitledItem[]; 
         <Reveal className="space-y-6">
             <ul className="grid gap-4 md:grid-cols-3">
                 {types.map((type) => (
-                    <li key={type.title} className="space-y-2 rounded-lg border border-border bg-card p-5">
-                        <h3 className="font-semibold text-foreground">{type.title}</h3>
+                    <li key={type.title} className="space-y-2 border border-border bg-card p-5 sm:p-6">
+                        <h3 className="font-display text-lg leading-tight text-foreground">{type.title}</h3>
                         {type.description && <p className="text-sm leading-relaxed">{type.description}</p>}
                     </li>
                 ))}

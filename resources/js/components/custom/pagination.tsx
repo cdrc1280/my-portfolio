@@ -1,6 +1,6 @@
 import { Link } from '@inertiajs/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/custom/ui/button';
 import type { Paginated } from '@/types';
 
 /** Previous / next pager for a Laravel paginated resource. */

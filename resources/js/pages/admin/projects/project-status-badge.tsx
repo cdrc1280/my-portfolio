@@ -1,4 +1,4 @@
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@/components/custom/ui/badge';
 import type { ProjectStatus } from '@/types/domains/projects';
 
 export function ProjectStatusBadge({ status }: { status: ProjectStatus }) {

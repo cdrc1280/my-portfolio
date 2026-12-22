@@ -40,6 +40,12 @@ yarn-error.log
 /.mcp.json
 /AGENTS.md
 /CLAUDE.md
+**/CLAUDE.md
+**/CLAUDE.local.md
+/docs/handoffs/
+/.githooks/post-commit
+/.githooks/post-merge
+/.githooks/post-rewrite
 /boost.json
 /opencode.json
 /opencode.jsonc

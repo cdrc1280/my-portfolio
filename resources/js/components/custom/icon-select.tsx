@@ -1,5 +1,5 @@
 import { ContentIcon } from '@/components/custom/content-icon';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/custom/ui/select';
 import { contentIconNames } from '@/lib/icons';
 
 const NONE = '__none';

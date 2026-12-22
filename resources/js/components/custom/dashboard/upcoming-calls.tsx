@@ -1,6 +1,6 @@
 import { CalendarClock, ExternalLink, Video } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Button } from '@/components/custom/ui/button';
+import { Skeleton } from '@/components/custom/ui/skeleton';
 import { cn } from '@/lib/utils';
 import type { Booking, BookingsState } from '@/types/domains/dashboard';
 

@@ -1,5 +1,5 @@
 import { Moon, Sun } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/custom/ui/button';
 import { useAppearance } from '@/hooks/use-appearance';
 
 /** Flips between dark (the default) and light; the choice persists in localStorage and a cookie. */

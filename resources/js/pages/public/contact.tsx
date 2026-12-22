@@ -8,7 +8,7 @@ import { Reveal } from '@/components/custom/reveal';
 import { containers, surface } from '@/components/custom/section';
 import { Seo } from '@/components/custom/seo';
 import { SocialLinks } from '@/components/custom/social-links';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/custom/ui/button';
 import { track } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 import { page as shareCard } from '@/routes/og';
@@ -41,7 +41,7 @@ export default function Contact({ projectTypes, currencies, budgets, timelines, 
 
             <div className={cn(containers.page, 'grid gap-10 pb-24 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-16')}>
                 <Reveal>
-                    <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-8">
+                    <div className="border border-border bg-card p-5 sm:p-8">
                         <ContactForm
                             projectTypes={projectTypes}
                             currencies={currencies}

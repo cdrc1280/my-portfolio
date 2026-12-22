@@ -67,7 +67,7 @@ app.tsx                      # Inertia app: layout by page name, error boundary,
 pages/{public,admin,settings,auth}/
   admin/posts/index.tsx      # a page...
   admin/posts/post-form.tsx  # ...and the components only that page folder uses (spec: pages/{thing}/{thing}-form.tsx)
-components/ui/               # shadcn/ui only; never hand-edited (regenerate with the shadcn CLI)
+components/custom/ui/        # our own primitives (Radix underneath); restyled, never regenerated
 components/custom/           # app components: shared ones at the root (section, form-field, seo, …)
 components/custom/<domain>/  # components several pages use, e.g. projects/project-grid.tsx
 hooks/   layouts/   lib/

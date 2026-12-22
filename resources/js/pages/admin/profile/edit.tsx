@@ -3,8 +3,8 @@ import { CheckCircle2, Circle, ExternalLink, IdCard, ListChecks } from 'lucide-r
 import { AdminSplit, SidePanel } from '@/components/custom/admin-split';
 import { AvailabilityBadge } from '@/components/custom/availability-badge';
 import { PageHeader } from '@/components/custom/page-header';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/custom/ui/avatar';
+import { Button } from '@/components/custom/ui/button';
 import { home } from '@/routes';
 import { edit } from '@/routes/admin/profile';
 import type { AvailabilityStatus, SelectOption, SocialPlatform } from '@/types';

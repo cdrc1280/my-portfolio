@@ -3,10 +3,10 @@ import { ArrowUpRight, Send, X } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useEffect, useId, useRef, useState } from 'react';
 import AppLogoIcon from '@/components/custom/app-logo-icon';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Spinner } from '@/components/ui/spinner';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/custom/ui/avatar';
+import { Button } from '@/components/custom/ui/button';
+import { Input } from '@/components/custom/ui/input';
+import { Spinner } from '@/components/custom/ui/spinner';
 import { track } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 import { ask } from '@/routes/assistant';
@@ -212,7 +212,7 @@ export function AssistantWidget() {
                                     key={suggestion}
                                     type="button"
                                     onClick={() => void send(suggestion)}
-                                    className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
+                                    className="border border-border px-3 py-1 text-xs text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
                                 >
                                     {suggestion}
                                 </button>
@@ -247,13 +247,13 @@ export function AssistantWidget() {
 
             <Button
                 size="lg"
-                className="rounded-full shadow-lg"
+                className="shadow-md max-sm:size-12 max-sm:px-0"
                 aria-expanded={open}
                 aria-controls={open ? panelId : undefined}
                 onClick={() => setOpen((value) => !value)}
             >
                 {open ? <X aria-hidden /> : <AppLogoIcon className="size-5" />}
-                {open ? 'Close' : `Ask about ${firstName}`}
+                <span className="max-sm:sr-only">{open ? 'Close' : `Ask about ${firstName}`}</span>
             </Button>
         </div>
     );

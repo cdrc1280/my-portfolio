@@ -15,20 +15,20 @@ Which modules feed each public page. Update this when a page gains or loses a se
 | Sitemap / robots | `/sitemap.xml`, `/robots.txt` | `SeoController` | [SEO](seo.md) |
 | Share cards / feed | `/og/*.png`, `/blog/feed.xml` | `ShareCardController`, `FeedController` | [SEO](seo.md) |
 
-## Layout: panels over the dot field
+## Layout: panels over the grid backdrop
 
-All body content sits on panels so text never lies directly on the dot background. The tokens are in `components/custom/section.tsx`:
+All body content sits on panels so text never lies directly on the drafting grid. The tokens are in `components/custom/section.tsx`:
 
-- `surface`: a rounded, bordered, near-opaque panel in the page colour, with backdrop blur from `sm` up (none on phones). `bg-card` cards inside it still stand out.
-- `panelPadding`: the standard panel padding.
-- `Section` puts each section (label, title, description, content) on one panel. Home, About and Services use it.
+- `surface`: an opaque panel in the page colour with a hairline edge. `bg-card` boxes inside it still stand out.
+- `panelPadding`: the standard panel padding. `specBox`: a single box inside a panel (service, habit, step).
+- `Section` puts each section on one panel: a title bar (numbered label, optional link), then the title, description and content. Home, About and Services use it.
 - Other pages apply `surface` directly:
   - Projects: the tag filter
   - Blog: the post list, and the post body
   - Uses: one panel per category
   - Contact: the details aside
   - Case study: one panel per section
-- Page intros (h1 + lead text) and the home hero stay directly on the dot field.
+- Page intros (h1 + lead text) and the home hero stay directly on the grid. The hero's facts (status, note, location, timezone) are a `SpecList` table under the portrait.
 
 ## Navigation
 

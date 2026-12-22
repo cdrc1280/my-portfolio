@@ -1,7 +1,7 @@
 import { Head, Link, setLayoutProps } from '@inertiajs/react';
 import { ExternalLink } from 'lucide-react';
 import { PageHeader } from '@/components/custom/page-header';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/custom/ui/button';
 import { edit, index } from '@/routes/admin/projects';
 import { show } from '@/routes/projects';
 import type { SelectOption, Tag } from '@/types';

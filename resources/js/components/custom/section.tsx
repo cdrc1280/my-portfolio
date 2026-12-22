@@ -20,12 +20,16 @@ export const containers = {
 export const measure = 'max-w-3xl';
 
 /**
- * A content panel over the dot field: near-opaque page colour, so text never sits on the dots while
- * `bg-card` cards inside it still stand out. No blur on phones (it is costly there and invisible at 95%). Add padding where it is used (usually `panelPadding`).
+ * An opaque sheet over the grid backdrop with a hairline edge, so text never sits on grid lines while `bg-card`
+ * boxes inside it still stand out. Add padding where it is used (usually `panelPadding`).
  */
-export const surface =
-    'rounded-2xl border border-border bg-background/95 shadow-sm sm:bg-background/90 sm:backdrop-blur-md';
+export const surface = 'border border-border bg-background';
 export const panelPadding = 'p-6 sm:p-8 lg:p-10';
+/** A single spec box inside a sheet (service, habit, step); the edge turns to the accent on hover. */
+export const specBox = 'border border-border bg-card p-5 transition-colors duration-150 hover:border-primary sm:p-6';
+/** Mono caps action link (`All projects →`). */
+export const actionLink =
+    'group inline-flex shrink-0 items-center gap-1.5 font-mono text-xs tracking-[0.08em] text-primary uppercase transition-colors duration-150 hover:text-foreground';
 
 type SectionProps = {
     id: string;
@@ -38,25 +42,16 @@ type SectionProps = {
     children: ReactNode;
 };
 
-/** A page section on its own panel: comment-style label, h2 title, optional description and link, then content. */
+/** A page section on its own sheet: a title bar (numbered label, optional link), the h2 and description, then content. */
 export function Section({ id, label, title, description, action, width = 'page', className, children }: SectionProps) {
     return (
         <section id={id} aria-labelledby={`${id}-heading`} className={cn('scroll-mt-16', className)}>
             <div className={cn(containers[width], 'py-3 sm:py-4')}>
-                <div className={cn(surface, panelPadding)}>
-                    <Reveal className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-                        <div className="max-w-2xl space-y-3">
-                            <SectionLabel>{label}</SectionLabel>
-                            <h2 id={`${id}-heading`} className="text-2xl font-semibold tracking-tight text-foreground">
-                                {title}
-                            </h2>
-                            {description && <p className="leading-relaxed">{description}</p>}
-                        </div>
+                <div className={surface}>
+                    <div className="flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border bg-card px-6 py-2.5 sm:px-8 lg:px-10">
+                        <SectionLabel numbered>{label}</SectionLabel>
                         {action && (
-                            <Link
-                                href={action.href}
-                                className="group inline-flex shrink-0 items-center gap-1 rounded-md text-sm font-medium text-primary transition-colors duration-150 hover:text-foreground"
-                            >
+                            <Link href={action.href} className={actionLink}>
                                 {action.label}
                                 <ArrowRight
                                     className="size-4 transition-transform duration-150 group-hover:translate-x-0.5"
@@ -64,8 +59,19 @@ export function Section({ id, label, title, description, action, width = 'page',
                                 />
                             </Link>
                         )}
-                    </Reveal>
-                    {children}
+                    </div>
+                    <div className={panelPadding}>
+                        <Reveal className="mb-10 max-w-2xl space-y-3">
+                            <h2
+                                id={`${id}-heading`}
+                                className="font-display text-3xl leading-[1.1] text-foreground sm:text-4xl"
+                            >
+                                {title}
+                            </h2>
+                            {description && <p className="text-[17px] leading-relaxed">{description}</p>}
+                        </Reveal>
+                        {children}
+                    </div>
                 </div>
             </div>
         </section>

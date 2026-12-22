@@ -10,7 +10,7 @@ import { Reveal } from '@/components/custom/reveal';
 import { containers, measure, panelPadding, Section, surface } from '@/components/custom/section';
 import { SectionLabel } from '@/components/custom/section-label';
 import { JsonLd, personSchema, Seo } from '@/components/custom/seo';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/custom/ui/button';
 import { track } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 import { show as contact } from '@/routes/contact';

@@ -37,12 +37,3 @@ export function formatMonthRange(start: string | null, end: string | null): stri
 
     return formatPeriod(start, end);
 }
-
-/** `2026-11-12` → `Nov 12, 2026` (date only, no timezone shift). */
-export function formatDay(day: string): string {
-    const [year, month, date] = day.split('-').map(Number);
-
-    return new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' }).format(
-        new Date(Date.UTC(year, month - 1, date)),
-    );
-}

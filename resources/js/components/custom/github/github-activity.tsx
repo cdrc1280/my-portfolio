@@ -1,5 +1,5 @@
 import { Github, Star } from 'lucide-react';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Skeleton } from '@/components/custom/ui/skeleton';
 import { formatDate } from '@/lib/format';
 import type { GitHubActivity as GitHubActivityData } from '@/types/domains/github';
 
@@ -21,7 +21,9 @@ export function GitHubActivity({ activity }: { activity: GitHubActivityData }) {
                     {stats.map((stat) => (
                         <div key={stat.label} className="rounded-lg border p-4">
                             <dt className="text-xs text-muted-foreground">{stat.label}</dt>
-                            <dd className="mt-1 text-2xl font-semibold tabular-nums">{stat.value.toLocaleString()}</dd>
+                            <dd className="mt-1 font-display text-3xl leading-none tabular-nums">
+                                {stat.value.toLocaleString()}
+                            </dd>
                         </div>
                     ))}
                 </dl>

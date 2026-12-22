@@ -1,11 +1,11 @@
 import { useForm } from '@inertiajs/react';
 import type { FormEvent } from 'react';
 import InputError from '@/components/custom/input-error';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Spinner } from '@/components/ui/spinner';
-import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { Button } from '@/components/custom/ui/button';
+import { Input } from '@/components/custom/ui/input';
+import { Label } from '@/components/custom/ui/label';
+import { Spinner } from '@/components/custom/ui/spinner';
+import { ToggleGroup, ToggleGroupItem } from '@/components/custom/ui/toggle-group';
 import { cn } from '@/lib/utils';
 import { update } from '@/routes/admin/availability';
 import type { AvailabilityStatus } from '@/types';

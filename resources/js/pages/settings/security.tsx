@@ -7,8 +7,8 @@ import type { Props as ManageTwoFactorProps } from '@/components/custom/manage-t
 import ManageTwoFactor from '@/components/custom/manage-two-factor';
 import PasswordInput from '@/components/custom/password-input';
 import { RequiredMark } from '@/components/custom/required-mark';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
+import { Button } from '@/components/custom/ui/button';
+import { Label } from '@/components/custom/ui/label';
 import { edit } from '@/routes/security';
 
 // oxfmt-ignore

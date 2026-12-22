@@ -15,9 +15,9 @@ type TagFilterProps = {
 export function TagFilter({ tags, activeTag }: TagFilterProps) {
     const badge = (active: boolean) =>
         cn(
-            'inline-flex items-center rounded-md border px-2.5 py-1 font-mono text-xs transition-colors duration-150',
+            'inline-flex items-center border px-2.5 py-1 font-mono text-xs transition-colors duration-150',
             active
-                ? 'border-primary bg-primary/10 text-primary'
+                ? 'border-primary bg-primary text-primary-foreground'
                 : 'border-border text-muted-foreground hover:border-border-strong hover:text-foreground',
         );
 

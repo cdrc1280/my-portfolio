@@ -1,10 +1,10 @@
-import { useCallback } from 'react';
-
 export type CleanupFn = () => void;
 
+/** Radix leaves `pointer-events: none` on <body> when a menu closes by navigating away; this clears it. */
+function cleanup(): void {
+    document.body.style.removeProperty('pointer-events');
+}
+
 export function useMobileNavigation(): CleanupFn {
-    return useCallback(() => {
-        // Remove pointer-events style from body...
-        document.body.style.removeProperty('pointer-events');
-    }, []);
+    return cleanup;
 }

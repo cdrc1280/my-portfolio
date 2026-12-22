@@ -1,7 +1,7 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import { Bell, CheckCheck, Inbox } from 'lucide-react';
 import { useState } from 'react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/custom/ui/button';
 import {
     Drawer,
     DrawerContent,
@@ -9,8 +9,8 @@ import {
     DrawerHeader,
     DrawerTitle,
     DrawerTrigger,
-} from '@/components/ui/drawer';
-import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+} from '@/components/custom/ui/drawer';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/custom/ui/dropdown-menu';
 import { useInitials } from '@/hooks/use-initials';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';

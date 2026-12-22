@@ -9,9 +9,10 @@ import { Reveal } from '@/components/custom/reveal';
 import { containers, measure, panelPadding, surface } from '@/components/custom/section';
 import { SectionLabel } from '@/components/custom/section-label';
 import { JsonLd, Seo } from '@/components/custom/seo';
+import { SpecList } from '@/components/custom/spec-list';
 import { TagList } from '@/components/custom/tag-list';
 import { TestimonialCard } from '@/components/custom/testimonials/testimonial-card';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/custom/ui/button';
 import { track } from '@/lib/analytics';
 import { formatMonthRange } from '@/lib/format';
 import { cn } from '@/lib/utils';
@@ -166,13 +167,13 @@ export default function ProjectShow({ project, testimonial, next }: Props) {
                     <div className="py-12 sm:py-16">
                         <Link
                             href={show(next.slug)}
-                            className="group block rounded-lg border border-border bg-card p-6 transition-colors duration-200 hover:border-border-strong sm:p-8"
+                            className="group block border border-border bg-card p-6 transition-colors duration-150 hover:border-primary sm:p-8"
                         >
                             <SectionLabel>next case study</SectionLabel>
-                            <p className="mt-3 flex items-center justify-between gap-4 text-xl font-semibold tracking-tight text-foreground">
+                            <p className="mt-3 flex items-center justify-between gap-4 font-display text-2xl leading-tight text-foreground sm:text-3xl">
                                 {next.title}
                                 <ArrowRight
-                                    className="size-5 shrink-0 text-primary transition-transform duration-150 group-hover:translate-x-1"
+                                    className="size-7 shrink-0 text-primary transition-transform duration-150 group-hover:translate-x-1"
                                     aria-hidden
                                 />
                             </p>
@@ -187,31 +188,16 @@ export default function ProjectShow({ project, testimonial, next }: Props) {
 
 function Header({ project }: { project: Project }) {
     const timeline = formatMonthRange(project.started_on, project.ended_on);
-    const meta = [
-        { term: 'role', value: project.role },
-        { term: 'timeline', value: timeline },
-    ].filter((item): item is { term: string; value: string } => Boolean(item.value));
 
     return (
         <div className="space-y-6">
-            {(meta.length > 0 || project.tags.length > 0) && (
-                <dl className="grid gap-4 rounded-lg border border-border bg-card p-4 sm:grid-cols-2">
-                    {meta.map((item) => (
-                        <div key={item.term} className="space-y-1">
-                            <dt className="font-mono text-xs">{item.term}</dt>
-                            <dd className="text-sm text-foreground">{item.value}</dd>
-                        </div>
-                    ))}
-                    {project.tags.length > 0 && (
-                        <div className="space-y-2 sm:col-span-2">
-                            <dt className="font-mono text-xs">stack</dt>
-                            <dd>
-                                <TagList tags={project.tags} />
-                            </dd>
-                        </div>
-                    )}
-                </dl>
-            )}
+            <SpecList
+                rows={[
+                    { term: 'role', value: project.role },
+                    { term: 'timeline', value: timeline },
+                    { term: 'stack', value: project.tags.length > 0 && <TagList tags={project.tags} /> },
+                ]}
+            />
             <div className="flex flex-wrap items-center gap-3">
                 {project.live_url && (
                     <Button asChild>
@@ -264,7 +250,7 @@ function Block({
 }) {
     return (
         <section id={id} aria-labelledby={`${id}-heading`} className={cn(containers.page, 'scroll-mt-20 py-3')}>
-            {/* A solid card per section keeps body text off the dot field, so it stays easy to read. */}
+            {/* A solid sheet per section keeps body text off the grid lines, so it stays easy to read. */}
             <Reveal
                 className={cn(
                     surface,
@@ -274,7 +260,7 @@ function Block({
             >
                 <header className={cn('mb-6 space-y-2', !full && 'lg:sticky lg:top-24 lg:mb-0 lg:self-start')}>
                     <SectionLabel>{label}</SectionLabel>
-                    <h2 id={`${id}-heading`} className="text-2xl font-semibold tracking-tight text-foreground">
+                    <h2 id={`${id}-heading`} className="font-display text-2xl leading-tight text-foreground sm:text-3xl">
                         {title}
                     </h2>
                 </header>
@@ -297,7 +283,7 @@ function SectionNav({ sections }: { sections: Array<{ id: string; label: string 
                     <li key={section.id}>
                         <a
                             href={`#${section.id}`}
-                            className="inline-flex rounded-full border border-border bg-card px-3 py-1.5 transition-colors duration-150 hover:border-border-strong hover:text-foreground"
+                            className="inline-flex border border-border bg-card px-2.5 py-1.5 tracking-[0.04em] uppercase transition-colors duration-150 before:text-primary before:content-['#'] hover:border-primary hover:text-foreground"
                         >
                             {section.label}
                         </a>

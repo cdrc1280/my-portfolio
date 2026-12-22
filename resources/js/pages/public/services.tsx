@@ -8,7 +8,7 @@ import { Seo } from '@/components/custom/seo';
 import { EngagementTypes } from '@/components/custom/services/engagement-types';
 import { ProcessSteps } from '@/components/custom/services/process-steps';
 import { ServiceGrid } from '@/components/custom/services/service-grid';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/custom/ui/button';
 import { track } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 import { show as contact } from '@/routes/contact';
@@ -95,9 +95,9 @@ export default function Services({ services, engagementTypes, startingRate, proc
 
             <section aria-labelledby="services-cta-heading" className={cn(containers.page, 'pt-3 pb-24 sm:pt-4')}>
                 <Reveal>
-                    <div className="flex flex-col gap-6 rounded-2xl border border-border bg-card p-6 sm:p-10 md:flex-row md:items-center md:justify-between">
-                        <div className="max-w-xl space-y-2">
-                            <h2 id="services-cta-heading" className="text-2xl font-semibold tracking-tight text-foreground">
+                    <div className="flex flex-col gap-6 border border-primary bg-card p-6 sm:p-10 md:flex-row md:items-center md:justify-between">
+                        <div className="max-w-2xl space-y-3">
+                            <h2 id="services-cta-heading" className="font-display text-3xl leading-[1.1] text-foreground sm:text-4xl">
                                 Not sure which option fits?
                             </h2>
                             <p className="leading-relaxed">

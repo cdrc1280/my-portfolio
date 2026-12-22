@@ -2,7 +2,7 @@ import type { ReactElement, ReactNode } from 'react';
 import { cloneElement, isValidElement } from 'react';
 import InputError from '@/components/custom/input-error';
 import { RequiredMark } from '@/components/custom/required-mark';
-import { Label } from '@/components/ui/label';
+import { Label } from '@/components/custom/ui/label';
 import { cn } from '@/lib/utils';
 
 type FormFieldProps = {

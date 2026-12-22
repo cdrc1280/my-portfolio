@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { ConfirmDialog } from '@/components/custom/confirm-dialog';
 import { EmptyState } from '@/components/custom/empty-state';
 import { SortableList } from '@/components/custom/sortable-list';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/custom/ui/button';
 import { useReorder } from '@/hooks/use-reorder';
 
 type SortableCrudListProps<TItem extends { id: number }> = {

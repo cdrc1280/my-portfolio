@@ -24,7 +24,8 @@ export function Seo({ title, description, image, card, type = 'website' }: SeoPr
     const name = site.name;
     const canonical = `${appUrl}${page.url.split('?')[0]}`;
     const fullTitle = title ? `${title} · ${name}` : (site.seo.title ?? name);
-    const metaDescription = description ?? site.seo.description ?? site.tagline;
+    const metaDescription =
+        description ?? site.seo.description ?? site.tagline ?? site.short_bio ?? `${site.name}, ${site.headline}.`;
     const imageSource = image ?? card ?? site.seo.image_url;
     const imageUrl = imageSource ? absolute(appUrl, imageSource) : null;
 

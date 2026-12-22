@@ -40,7 +40,7 @@ export function TimelineItem({
                 <time dateTime={dateTime}>{dates}</time>
                 {current && <span className="ml-2 text-primary">current</span>}
             </p>
-            <h3 className="mt-1 font-semibold text-foreground">
+            <h3 className="mt-1 font-display text-lg leading-tight text-foreground">
                 {role}
                 <span className="font-normal text-muted-foreground">
                     {' · '}
@@ -49,7 +49,7 @@ export function TimelineItem({
                             href={companyUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="rounded-sm underline-offset-4 transition-colors duration-150 hover:text-foreground hover:underline"
+                            className="underline-offset-4 transition-colors duration-150 hover:text-foreground hover:underline"
                         >
                             {company}
                         </a>

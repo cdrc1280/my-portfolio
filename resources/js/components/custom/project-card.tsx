@@ -31,10 +31,10 @@ function hostOf(url: string): string {
 }
 
 const externalLink =
-    'relative z-10 inline-flex items-center gap-1 rounded-md text-muted-foreground transition-colors duration-150 hover:text-foreground';
+    'relative z-10 inline-flex items-center gap-1 text-muted-foreground transition-colors duration-150 hover:text-foreground';
 
 /**
- * Project summary card: title, one-line summary, tech badges and links (case study / live / repo).
+ * Project summary as a spec box: mono header strip (period, private client), title, one-line summary, tech badges and links (case study / live / repo).
  * The whole card opens the case study; the live and repo links sit above that hit area.
  */
 export function ProjectCard({
@@ -52,24 +52,34 @@ export function ProjectCard({
     return (
         <article
             className={cn(
-                'group relative flex h-full flex-col gap-4 rounded-lg border border-border bg-card p-5 transition-colors duration-200 hover:border-border-strong hover:bg-muted/40 has-[a:focus-visible]:border-primary',
+                'group relative flex h-full flex-col border border-border bg-card transition-colors duration-150 hover:border-primary has-[a:focus-visible]:border-primary',
                 className,
             )}
         >
-            <div className="space-y-2">
-                {period && <p className="font-mono text-xs text-muted-foreground">{period}</p>}
-                <Heading className="text-lg font-semibold tracking-tight text-foreground">
-                    <Link href={href} className="outline-none after:absolute after:inset-0 after:rounded-lg">
+            {(period || confidential) && (
+                <p className="flex items-center justify-between gap-3 border-b border-border px-5 py-2 font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase">
+                    <span>{period}</span>
+                    {confidential && (
+                        <span className="inline-flex items-center gap-1">
+                            <Lock className="size-3" aria-hidden />
+                            private client
+                        </span>
+                    )}
+                </p>
+            )}
+            <div className="space-y-2 px-5 pt-5">
+                <Heading className="font-display text-xl leading-tight text-foreground decoration-primary decoration-1 underline-offset-4 group-hover:underline">
+                    <Link href={href} className="outline-none after:absolute after:inset-0">
                         {title}
                     </Link>
                 </Heading>
-                <p className="line-clamp-2 text-sm leading-relaxed">{summary}</p>
+                <p className="line-clamp-2 leading-relaxed">{summary}</p>
             </div>
 
-            <TechBadgeList items={tags} />
+            <TechBadgeList items={tags} className="px-5 pt-4 pb-5" />
 
-            <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border pt-4 text-sm">
-                <span className="inline-flex items-center gap-1 font-medium text-primary">
+            <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border px-5 py-3 text-sm">
+                <span className="inline-flex items-center gap-1 font-mono text-xs tracking-[0.08em] text-primary uppercase">
                     Case study
                     <ArrowRight
                         className="size-4 transition-transform duration-150 group-hover:translate-x-0.5"
@@ -84,12 +94,6 @@ export function ProjectCard({
                             <span className="sr-only">: {title} (opens in a new tab)</span>
                         </a>
                     </Hint>
-                )}
-                {confidential && (
-                    <span className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground">
-                        <Lock className="size-3.5" aria-hidden />
-                        private client
-                    </span>
                 )}
                 {!confidential && repoUrl && (
                     <Hint label={`Source on ${hostOf(repoUrl)}`}>

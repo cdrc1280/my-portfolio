@@ -3,7 +3,7 @@ import { Lightbulb, Tags } from 'lucide-react';
 import { AdminSplit, BreakdownList, countBy, SidePanel, StatGrid, TipList } from '@/components/custom/admin-split';
 import { PageHeader } from '@/components/custom/page-header';
 import { SortableCrudList } from '@/components/custom/sortable-crud-list';
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@/components/custom/ui/badge';
 import { destroy, index, reorder } from '@/routes/admin/tags';
 import type { SelectOption, TagCategory } from '@/types';
 import type { AdminTag } from '@/types/domains/tags';

@@ -17,14 +17,14 @@ type PageIntroProps = {
     children?: ReactNode;
 };
 
-/** The top of an inner page: optional back link, comment label, h1 with the word-rise animation, lead text. */
+/** The top of an inner page: optional back link, mono label, large mono h1 with the word-rise animation, lead text. */
 export function PageIntro({ label, title, description, back, width = 'page', children }: PageIntroProps) {
     return (
-        <header className={cn(containers[width], 'pt-16 pb-12 sm:pt-20')}>
+        <header className={cn(containers[width], 'pt-16 pb-12 sm:pt-24')}>
             {back && (
                 <Link
                     href={back.href}
-                    className="group mb-8 inline-flex items-center gap-1.5 rounded-md font-mono text-xs text-muted-foreground transition-colors duration-150 hover:text-foreground"
+                    className="group mb-10 inline-flex items-center gap-1.5 font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase transition-colors duration-150 hover:text-foreground"
                 >
                     <ArrowLeft
                         className="size-3.5 transition-transform duration-150 group-hover:-translate-x-0.5"
@@ -33,22 +33,22 @@ export function PageIntro({ label, title, description, back, width = 'page', chi
                     {back.label}
                 </Link>
             )}
-            <div className="space-y-4">
-                <Reveal y={6}>
+            <div className="space-y-6">
+                <Reveal immediate y={6}>
                     <SectionLabel>{label}</SectionLabel>
                 </Reveal>
                 <RevealWords
                     text={title}
-                    className="max-w-4xl text-4xl font-semibold tracking-tight text-foreground md:text-5xl"
+                    className="max-w-4xl font-display text-4xl leading-[1.05] text-foreground sm:text-5xl lg:text-6xl"
                 />
                 {description && (
-                    <Reveal delay={0.15}>
-                        <p className="max-w-2xl text-lg leading-relaxed">{description}</p>
+                    <Reveal immediate delay={0.15}>
+                        <p className="max-w-2xl text-lg leading-relaxed sm:text-xl">{description}</p>
                     </Reveal>
                 )}
             </div>
             {children && (
-                <Reveal delay={0.25} className={cn('mt-8', measure)}>
+                <Reveal immediate delay={0.25} className={cn('mt-8', measure)}>
                     {children}
                 </Reveal>
             )}

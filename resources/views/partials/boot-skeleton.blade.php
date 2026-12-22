@@ -7,7 +7,7 @@
     $area = str_starts_with($component, 'admin/') || str_starts_with($component, 'settings/')
         ? 'admin'
         : (str_starts_with($component, 'auth/') ? 'auth' : 'public');
-    $block = 'animate-pulse motion-reduce:animate-none rounded-md bg-accent';
+    $block = 'animate-pulse motion-reduce:animate-none bg-accent';
 @endphp
 <div class="boot-skeleton fixed inset-0 z-[100] overflow-hidden bg-background" aria-hidden="true">
     @if ($area === 'admin')
@@ -22,10 +22,10 @@
                 <div class="{{ $block }} h-6 w-48"></div>
                 <div class="{{ $block }} h-8 w-72"></div>
                 <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-12">
-                    <div class="{{ $block }} h-72 rounded-xl md:col-span-2 xl:col-span-8"></div>
-                    <div class="{{ $block }} h-72 rounded-xl xl:col-span-4"></div>
+                    <div class="{{ $block }} h-72 md:col-span-2 xl:col-span-8"></div>
+                    <div class="{{ $block }} h-72 xl:col-span-4"></div>
                     @foreach (range(1, 4) as $i)
-                        <div class="{{ $block }} h-28 rounded-xl xl:col-span-3"></div>
+                        <div class="{{ $block }} h-28 xl:col-span-3"></div>
                     @endforeach
                 </div>
             </div>

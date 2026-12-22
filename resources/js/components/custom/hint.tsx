@@ -1,5 +1,5 @@
 import type { ReactElement } from 'react';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/custom/ui/tooltip';
 
 /**
  * Tooltip for a single focusable element (link or button). Use it for icon-only links and for

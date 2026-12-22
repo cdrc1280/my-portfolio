@@ -1,4 +1,4 @@
-import { Badge } from '@/components/ui/badge';
+import { Badge } from '@/components/custom/ui/badge';
 import type { AdminPost } from '@/types/domains/blog';
 
 export function PostStatusBadge({ post }: { post: Pick<AdminPost, 'status' | 'is_scheduled'> }) {

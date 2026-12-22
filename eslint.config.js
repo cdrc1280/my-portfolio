@@ -32,7 +32,6 @@ export default tseslint.config(
             'resources/js/actions/**',
             'resources/js/routes/**',
             'resources/js/wayfinder/**',
-            'resources/js/components/ui/**',
         ],
     },
     js.configs.recommended,

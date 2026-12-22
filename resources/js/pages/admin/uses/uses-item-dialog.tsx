@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { FormDialog } from '@/components/custom/form-dialog';
 import { FormField } from '@/components/custom/form-field';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
+import { Input } from '@/components/custom/ui/input';
+import { Textarea } from '@/components/custom/ui/textarea';
 import { useDialogForm } from '@/hooks/use-dialog-form';
 import { store, update } from '@/routes/admin/uses';
 import type { UsesItem } from '@/types/domains/uses';

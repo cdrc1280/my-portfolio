@@ -1,8 +1,8 @@
 import { ImageIcon, X } from 'lucide-react';
 import { useEffect, useId, useMemo } from 'react';
 import InputError from '@/components/custom/input-error';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
+import { Button } from '@/components/custom/ui/button';
+import { Label } from '@/components/custom/ui/label';
 
 type ImageUploadFieldProps = {
     label: string;

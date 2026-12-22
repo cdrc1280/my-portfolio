@@ -1,11 +1,11 @@
 import { cn } from '@/lib/utils';
 
-/** A technology as a small mono tag: thin border, muted text. */
+/** A technology as a small spec tag: mono caps, square hairline box, muted text. */
 export function TechBadge({ children, className }: { children: string; className?: string }) {
     return (
         <span
             className={cn(
-                'inline-flex items-center rounded-md border border-border px-2 py-0.5 font-mono text-xs whitespace-nowrap text-muted-foreground',
+                'inline-flex items-center border border-border-strong/60 px-1.5 py-0.5 font-mono text-[11px] tracking-wide whitespace-nowrap text-muted-foreground uppercase',
                 className,
             )}
         >

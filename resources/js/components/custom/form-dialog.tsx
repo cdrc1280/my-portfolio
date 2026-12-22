@@ -11,8 +11,8 @@ import {
     ResponsiveDialogTrigger,
     useResponsiveDialogFormClass,
 } from '@/components/custom/responsive-dialog';
-import { Button } from '@/components/ui/button';
-import { Spinner } from '@/components/ui/spinner';
+import { Button } from '@/components/custom/ui/button';
+import { Spinner } from '@/components/custom/ui/spinner';
 
 type FormDialogProps = {
     open: boolean;

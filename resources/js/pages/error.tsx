@@ -1,8 +1,8 @@
 import { Head } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
-import { DotFieldBackground } from '@/components/custom/dot-field-background';
+import { GridBackdrop } from '@/components/custom/grid-backdrop';
 import { SectionLabel } from '@/components/custom/section-label';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/custom/ui/button';
 import { home } from '@/routes';
 
 type Message = { title: string; description: string };
@@ -46,10 +46,10 @@ export default function ErrorPage({ status }: { status: number }) {
                 <meta head-key="robots" name="robots" content="noindex" />
             </Head>
             <main className="relative isolate flex min-h-svh items-center bg-background font-sans text-muted-foreground antialiased">
-                <DotFieldBackground />
+                <GridBackdrop />
                 <div className="mx-auto w-full max-w-xl space-y-6 px-4 sm:px-6">
                     <SectionLabel>{`error ${status}`}</SectionLabel>
-                    <h1 className="text-4xl font-semibold tracking-tight text-foreground md:text-5xl">
+                    <h1 className="font-display text-4xl leading-[1.05] text-foreground md:text-6xl">
                         {message.title}
                     </h1>
                     <p className="text-lg leading-relaxed">{message.description}</p>

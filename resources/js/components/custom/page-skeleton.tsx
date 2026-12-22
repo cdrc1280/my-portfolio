@@ -1,5 +1,5 @@
 import { containers, measure } from '@/components/custom/section';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Skeleton } from '@/components/custom/ui/skeleton';
 import { cn } from '@/lib/utils';
 
 type Variant = 'home' | 'projects' | 'project' | 'posts' | 'post' | 'about' | 'contact' | 'page';

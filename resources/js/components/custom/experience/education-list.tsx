@@ -7,7 +7,7 @@ export function EducationList({ education }: { education: Education[] }) {
             {education.map((entry) => (
                 <li key={entry.id} className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-6">
                     <div>
-                        <h3 className="font-semibold text-foreground">
+                        <h3 className="font-display text-lg leading-tight text-foreground">
                             {entry.qualification}
                             {entry.field_of_study && <span className="font-normal">, {entry.field_of_study}</span>}
                         </h3>

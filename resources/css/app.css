@@ -10,12 +10,27 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-sans: 'Geist', 'Inter', ui-sans-serif, system-ui, sans-serif;
-    --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
+    /* Spec-sheet shapes: square corners everywhere (rounded-full stays for avatars, dots and switches). */
+    --radius-xs: 0;
+    --radius-sm: 0;
+    --radius-md: 0;
     --radius-lg: var(--radius);
-    --radius-md: calc(var(--radius) - 2px);
-    --radius-sm: calc(var(--radius) - 4px);
+    --radius-xl: var(--radius);
+    --radius-2xl: var(--radius);
+    --radius-3xl: var(--radius);
+
+    /* No drop shadows: small ones vanish, floating layers get a second hairline edge instead of a blur. */
+    --shadow-2xs: 0 0 #0000;
+    --shadow-xs: 0 0 #0000;
+    --shadow-sm: 0 0 #0000;
+    --shadow-md: 0 0 0 1px var(--border-strong);
+    --shadow-lg: 0 0 0 1px var(--border-strong);
+    --shadow-xl: 0 0 0 1px var(--border-strong);
+    --shadow-2xl: 0 0 0 1px var(--border-strong);
 
     --color-background: var(--background);
     --color-foreground: var(--foreground);
@@ -67,86 +82,85 @@
 }
 
 /*
- * Theme: "Engineer's case study". shadcn zinc base, one emerald accent.
- * `--primary` IS the accent: primary CTAs, links, focus rings, active states, small highlights.
- * Body copy uses `--muted-foreground`; headings use `--foreground`.
- *
- * Light-mode accent is emerald-700, not emerald-600: emerald-600 on white is 3.8:1 and fails WCAG AA
- * for text (links, button labels). emerald-700 is 5.5:1 on white and stays above 4.5:1 on the off-white page.
+ * Theme: "Engineering spec sheet". Graphite (dark, the default) or drafting paper (light), one signal-orange
+ * accent, hairline boxes, square corners. `--primary` IS the accent: primary CTAs, links, focus rings, active
+ * states. `--accent` stays the neutral hover surface. Body copy uses `--muted-foreground`; headings use
+ * `--foreground`. `--border-strong` is the input/control edge (≥ 3:1, WCAG non-text contrast). Contrast table:
+ * docs/architecture/design-system.md.
  */
 :root {
-    --background: oklch(0.968 0.005 90); /* soft off-white (#f5f4f0): easier on the eyes than pure white */
-    --foreground: oklch(0.141 0.005 285.823); /* zinc-950 */
-    --card: oklch(0.984 0.004 90); /* a step lighter than the page, still not pure white */
-    --card-foreground: oklch(0.141 0.005 285.823);
-    --popover: oklch(0.984 0.004 90);
-    --popover-foreground: oklch(0.141 0.005 285.823);
-    --primary: oklch(0.508 0.118 165.612); /* emerald-700 */
-    --primary-foreground: oklch(1 0 0);
-    --secondary: oklch(0.935 0.006 90);
-    --secondary-foreground: oklch(0.21 0.006 285.885);
-    --muted: oklch(0.935 0.006 90);
-    --muted-foreground: oklch(0.442 0.017 285.786); /* zinc-600 */
-    --accent: oklch(0.935 0.006 90); /* shadcn "accent" = neutral hover surface */
-    --accent-foreground: oklch(0.21 0.006 285.885);
-    --destructive: oklch(0.577 0.245 27.325);
-    --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: oklch(0.895 0.007 85);
-    --border-strong: oklch(0.84 0.008 85); /* hover */
-    --input: oklch(0.895 0.007 85);
-    --ring: oklch(0.508 0.118 165.612);
-    --chart-1: oklch(0.508 0.118 165.612);
-    --chart-2: oklch(0.552 0.016 285.938);
-    --chart-3: oklch(0.37 0.013 285.805);
-    --chart-4: oklch(0.705 0.015 286.067);
-    --chart-5: oklch(0.871 0.006 286.286);
-    --radius: 0.5rem;
+    --background: oklch(0.966 0.003 100); /* drafting paper #f4f4f1 */
+    --foreground: oklch(0.2 0.004 250); /* #151618 */
+    --card: oklch(0.985 0.002 100);
+    --card-foreground: oklch(0.2 0.004 250);
+    --popover: oklch(0.985 0.002 100);
+    --popover-foreground: oklch(0.2 0.004 250);
+    --primary: oklch(0.555 0.19 40); /* burnt orange #c83a00, 4.7:1 on paper */
+    --primary-foreground: oklch(0.985 0.002 100);
+    --secondary: oklch(0.93 0.003 100);
+    --secondary-foreground: oklch(0.2 0.004 250);
+    --muted: oklch(0.93 0.003 100);
+    --muted-foreground: oklch(0.47 0.006 250);
+    --accent: oklch(0.93 0.003 100);
+    --accent-foreground: oklch(0.2 0.004 250);
+    --destructive: oklch(0.52 0.2 15);
+    --destructive-foreground: oklch(0.52 0.2 15);
+    --border: oklch(0.875 0.004 100); /* hairline */
+    --border-strong: oklch(0.6 0.005 250);
+    --input: oklch(0.6 0.005 250);
+    --ring: oklch(0.555 0.19 40);
+    --chart-1: oklch(0.555 0.19 40);
+    --chart-2: oklch(0.47 0.006 250);
+    --chart-3: oklch(0.6 0.005 250);
+    --chart-4: oklch(0.75 0.004 250);
+    --chart-5: oklch(0.875 0.004 100);
+    --radius: 0;
     --brand: var(--primary);
     --brand-foreground: var(--primary-foreground);
-    --sidebar: oklch(0.955 0.006 90);
-    --sidebar-foreground: oklch(0.141 0.005 285.823);
-    --sidebar-primary: oklch(0.508 0.118 165.612);
-    --sidebar-primary-foreground: oklch(1 0 0);
-    --sidebar-accent: oklch(0.925 0.007 90);
-    --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
-    --sidebar-border: oklch(0.895 0.007 85);
-    --sidebar-ring: oklch(0.508 0.118 165.612);
+    --sidebar: oklch(0.95 0.003 100);
+    --sidebar-foreground: oklch(0.2 0.004 250);
+    --sidebar-primary: oklch(0.555 0.19 40);
+    --sidebar-primary-foreground: oklch(0.985 0.002 100);
+    --sidebar-accent: oklch(0.915 0.003 100);
+    --sidebar-accent-foreground: oklch(0.2 0.004 250);
+    --sidebar-border: oklch(0.875 0.004 100);
+    --sidebar-ring: oklch(0.555 0.19 40);
 }
 
 .dark {
-    --background: oklch(0.141 0.005 285.823); /* zinc-950 */
-    --foreground: oklch(0.985 0 0); /* zinc-50 */
-    --card: oklch(0.21 0.006 285.885 / 0.5); /* zinc-900/50 */
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.21 0.006 285.885);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.696 0.17 162.48); /* emerald-500 */
-    --primary-foreground: oklch(0.141 0.005 285.823);
-    --secondary: oklch(0.274 0.006 286.033); /* zinc-800 */
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.21 0.006 285.885); /* zinc-900 */
-    --muted-foreground: oklch(0.705 0.015 286.067); /* zinc-400 */
-    --accent: oklch(0.274 0.006 286.033);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.396 0.141 25.723);
-    --destructive-foreground: oklch(0.637 0.237 25.331);
-    --border: oklch(0.274 0.006 286.033); /* zinc-800 */
-    --border-strong: oklch(0.37 0.013 285.805); /* zinc-700, hover */
-    --input: oklch(0.274 0.006 286.033);
-    --ring: oklch(0.696 0.17 162.48);
-    --chart-1: oklch(0.696 0.17 162.48);
-    --chart-2: oklch(0.705 0.015 286.067);
-    --chart-3: oklch(0.552 0.016 285.938);
-    --chart-4: oklch(0.442 0.017 285.786);
-    --chart-5: oklch(0.37 0.013 285.805);
-    --sidebar: oklch(0.141 0.005 285.823);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.696 0.17 162.48);
-    --sidebar-primary-foreground: oklch(0.141 0.005 285.823);
-    --sidebar-accent: oklch(0.21 0.006 285.885);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(0.274 0.006 286.033);
-    --sidebar-ring: oklch(0.696 0.17 162.48);
+    --background: oklch(0.18 0.004 250); /* graphite #101213 */
+    --foreground: oklch(0.93 0.004 90); /* #e9e8e5 */
+    --card: oklch(0.205 0.004 250);
+    --card-foreground: oklch(0.93 0.004 90);
+    --popover: oklch(0.205 0.004 250);
+    --popover-foreground: oklch(0.93 0.004 90);
+    --primary: oklch(0.69 0.2 40); /* signal orange #fd6324 */
+    --primary-foreground: oklch(0.18 0.004 250);
+    --secondary: oklch(0.245 0.004 250);
+    --secondary-foreground: oklch(0.93 0.004 90);
+    --muted: oklch(0.245 0.004 250);
+    --muted-foreground: oklch(0.72 0.006 90);
+    --accent: oklch(0.245 0.004 250);
+    --accent-foreground: oklch(0.93 0.004 90);
+    --destructive: oklch(0.7 0.19 18);
+    --destructive-foreground: oklch(0.7 0.19 18);
+    --border: oklch(0.3 0.004 250);
+    --border-strong: oklch(0.54 0.005 250);
+    --input: oklch(0.54 0.005 250);
+    --ring: oklch(0.69 0.2 40);
+    --chart-1: oklch(0.69 0.2 40);
+    --chart-2: oklch(0.72 0.006 90);
+    --chart-3: oklch(0.54 0.005 250);
+    --chart-4: oklch(0.4 0.004 250);
+    --chart-5: oklch(0.3 0.004 250);
+    --sidebar: oklch(0.16 0.004 250);
+    --sidebar-foreground: oklch(0.93 0.004 90);
+    --sidebar-primary: oklch(0.69 0.2 40);
+    --sidebar-primary-foreground: oklch(0.18 0.004 250);
+    --sidebar-accent: oklch(0.245 0.004 250);
+    --sidebar-accent-foreground: oklch(0.93 0.004 90);
+    --sidebar-border: oklch(0.3 0.004 250);
+    --sidebar-ring: oklch(0.69 0.2 40);
 }
 
 @layer base {
@@ -188,13 +202,13 @@
         cursor: not-allowed;
     }
 
-    /* Accent focus ring for anything that doesn't style its own (shadcn controls do). */
     /* The server-rendered boot skeleton (resources/views/partials/boot-skeleton.blade.php) hides
        as soon as React has rendered into #app. */
     body:has(#app > *) .boot-skeleton {
         display: none;
     }
 
+    /* Accent focus ring for anything that doesn't style its own. */
     :focus-visible {
         outline: 2px solid var(--ring);
         outline-offset: 2px;
@@ -204,6 +218,12 @@
     h2,
     h3 {
         text-wrap: balance;
+    }
+
+    /* Mono headings: medium weight, tight tracking. Utilities on the element still win. */
+    .font-display {
+        font-weight: 500;
+        letter-spacing: -0.035em;
     }
 
     p,
@@ -264,7 +284,6 @@
 
     .hl-comment {
         color: var(--muted-foreground);
-        font-style: italic;
     }
 
     .hl-addition {
@@ -293,6 +312,10 @@
         transform: translateY(var(--reveal-y, 12px));
     }
 
+    [data-reveal='load'] {
+        animation: reveal-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s) both;
+    }
+
     .reveal-word {
         animation: reveal-word 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--word-delay, 0s) both;
     }
@@ -300,6 +323,13 @@
     .draw-in {
         stroke-dasharray: 1;
         animation: draw-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--draw-delay, 0s) both;
+    }
+}
+
+@keyframes reveal-in {
+    from {
+        opacity: 0;
+        transform: translateY(var(--reveal-y, 12px));
     }
 }
 

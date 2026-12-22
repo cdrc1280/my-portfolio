@@ -3,11 +3,11 @@ import InputError from '@/components/custom/input-error';
 import PasswordInput from '@/components/custom/password-input';
 import { RequiredMark } from '@/components/custom/required-mark';
 import TextLink from '@/components/custom/text-link';
-import { Button } from '@/components/ui/button';
-import { Checkbox } from '@/components/ui/checkbox';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Spinner } from '@/components/ui/spinner';
+import { Button } from '@/components/custom/ui/button';
+import { Checkbox } from '@/components/custom/ui/checkbox';
+import { Input } from '@/components/custom/ui/input';
+import { Label } from '@/components/custom/ui/label';
+import { Spinner } from '@/components/custom/ui/spinner';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
 
@@ -36,7 +36,6 @@ export default function Login({ status, canResetPassword }: Props) {
                                     name="email"
                                     required
                                     autoFocus
-                                    tabIndex={1}
                                     autoComplete="email"
                                     placeholder="email@example.com"
                                 />
@@ -50,7 +49,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                         <RequiredMark />
                                     </Label>
                                     {canResetPassword && (
-                                        <TextLink href={request()} className="ml-auto text-sm" tabIndex={5}>
+                                        <TextLink href={request()} className="ml-auto text-sm">
                                             Forgot your password?
                                         </TextLink>
                                     )}
@@ -59,7 +58,6 @@ export default function Login({ status, canResetPassword }: Props) {
                                     id="password"
                                     name="password"
                                     required
-                                    tabIndex={2}
                                     autoComplete="current-password"
                                     placeholder="Password"
                                 />
@@ -67,7 +65,7 @@ export default function Login({ status, canResetPassword }: Props) {
                             </div>
 
                             <div className="flex items-center space-x-3">
-                                <Checkbox id="remember" name="remember" tabIndex={3} />
+                                <Checkbox id="remember" name="remember" />
                                 <Label htmlFor="remember" className="font-normal">
                                     Remember me
                                 </Label>
@@ -76,7 +74,6 @@ export default function Login({ status, canResetPassword }: Props) {
                             <Button
                                 type="submit"
                                 className="mt-2 w-full"
-                                tabIndex={4}
                                 disabled={processing}
                                 data-test="login-button"
                             >

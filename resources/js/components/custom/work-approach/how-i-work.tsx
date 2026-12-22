@@ -1,5 +1,6 @@
 import { ContentIcon } from '@/components/custom/content-icon';
 import { Reveal } from '@/components/custom/reveal';
+import { specBox } from '@/components/custom/section';
 import { cn } from '@/lib/utils';
 import type { WorkApproach } from '@/types/domains/work-approach';
 
@@ -16,12 +17,14 @@ export function HowIWork({
             {approaches.map((approach, index) => (
                 <li key={approach.id} className="flex">
                     <Reveal delay={(index % 3) * 0.06} className="flex w-full">
-                        <div className="flex w-full flex-col gap-3 rounded-lg border border-border bg-card p-5 transition-colors duration-200 hover:border-border-strong">
+                        <div className={cn(specBox, 'flex w-full flex-col gap-3')}>
                             <ContentIcon icon={approach.icon} className="size-5 text-muted-foreground" />
-                            <Heading className="font-semibold text-foreground">{approach.title}</Heading>
+                            <Heading className="font-display text-lg leading-tight text-foreground">
+                                {approach.title}
+                            </Heading>
                             <p className="text-sm leading-relaxed">{approach.description}</p>
                             {approach.snippet && (
-                                <code className="mt-auto block rounded-md border border-border bg-background px-3 py-2 font-mono text-xs break-words whitespace-pre-wrap text-muted-foreground">
+                                <code className="mt-auto block border border-border bg-background px-3 py-2 font-mono text-xs break-words whitespace-pre-wrap text-muted-foreground">
                                     {approach.snippet}
                                 </code>
                             )}

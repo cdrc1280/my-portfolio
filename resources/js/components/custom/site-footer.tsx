@@ -11,7 +11,7 @@ export function SiteFooter({ name }: { name: string }) {
     const links = footerNavigation({ blog: site.blog_enabled, ...content });
 
     return (
-        <footer className="border-t border-border">
+        <footer className="border-t border-border bg-background">
             <div
                 className={cn(
                     containers.page,
@@ -19,10 +19,10 @@ export function SiteFooter({ name }: { name: string }) {
                 )}
             >
                 <div className="space-y-1">
-                    <p className="text-sm text-foreground">
-                        © {year} {name}
+                    <p className="font-mono text-sm font-medium text-foreground">{name}</p>
+                    <p className="font-mono text-xs text-muted-foreground">
+                        © {year} · built with laravel · inertia · react
                     </p>
-                    <p className="font-mono text-xs text-muted-foreground">built with laravel · inertia · react</p>
                 </div>
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                     {links.length > 0 && (
@@ -32,9 +32,9 @@ export function SiteFooter({ name }: { name: string }) {
                                     <li key={toUrl(item.href)}>
                                         <Link
                                             href={item.href}
-                                            className="rounded-sm font-mono text-xs text-muted-foreground transition-colors duration-150 hover:text-foreground"
+                                            className="font-mono text-xs tracking-[0.08em] text-muted-foreground uppercase transition-colors duration-150 hover:text-foreground"
                                         >
-                                            {item.title.toLowerCase()}
+                                            {item.title}
                                         </Link>
                                     </li>
                                 ))}

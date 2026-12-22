@@ -36,7 +36,8 @@ const getStoredAppearance = (): Appearance => {
         return DEFAULT_APPEARANCE;
     }
 
-    const stored = localStorage.getItem('appearance');
+    // Falls back to the cookie the server rendered with, so both agree when localStorage is empty.
+    const stored = localStorage.getItem('appearance') ?? /(?:^|; )appearance=(\w+)/.exec(document.cookie)?.[1];
 
     return stored === 'light' || stored === 'dark' || stored === 'system' ? stored : DEFAULT_APPEARANCE;
 };
@@ -54,8 +55,8 @@ const applyTheme = (appearance: Appearance): void => {
 
     document.documentElement.classList.toggle('dark', isDark);
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-    // zinc-950 / white: matches --background so the mobile browser bar blends in.
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#09090b' : '#f6f4f1');
+    // Matches --background (graphite / paper) so the mobile browser bar blends in.
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#101213' : '#f4f4f1');
 };
 
 const subscribe = (callback: () => void) => {
@@ -82,8 +83,10 @@ export function initializeTheme(): void {
     }
 
     if (!localStorage.getItem('appearance')) {
-        localStorage.setItem('appearance', DEFAULT_APPEARANCE);
-        setCookie('appearance', DEFAULT_APPEARANCE);
+        // Seed from the cookie (or the default), never over it: the server already rendered with the cookie.
+        const initial = getStoredAppearance();
+        localStorage.setItem('appearance', initial);
+        setCookie('appearance', initial);
     }
 
     currentAppearance = getStoredAppearance();

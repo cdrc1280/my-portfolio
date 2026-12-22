@@ -9,10 +9,11 @@ import { containers, Section } from '@/components/custom/section';
 import { SectionLabel } from '@/components/custom/section-label';
 import { JsonLd, personSchema, Seo } from '@/components/custom/seo';
 import { ServiceGrid } from '@/components/custom/services/service-grid';
+import { SpecList } from '@/components/custom/spec-list';
 import { SkillGroups } from '@/components/custom/tags/skill-groups';
 import { TestimonialCard } from '@/components/custom/testimonials/testimonial-card';
+import { Button } from '@/components/custom/ui/button';
 import { HowIWork } from '@/components/custom/work-approach/how-i-work';
-import { Button } from '@/components/ui/button';
 import { track } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 import { about, services as servicesPage } from '@/routes';
@@ -105,7 +106,7 @@ export default function Home({ featuredProjects, approaches, services, skillGrou
                 <Section id="testimonials" label="testimonials" title="What clients say">
                     <ul
                         className={cn(
-                            'grid gap-4',
+                            'grid gap-x-10 gap-y-12',
                             testimonials.length > 1 && 'md:grid-cols-2',
                             testimonials.length > 2 && 'lg:grid-cols-3',
                         )}
@@ -131,32 +132,30 @@ function Hero({ hasFeatured }: { hasFeatured: boolean }) {
     const statement = site.tagline ?? `${site.headline}.`;
 
     return (
-        <section aria-labelledby="hero-heading" className={cn(containers.page, 'pt-20 pb-14 sm:pt-28 sm:pb-16')}>
-            <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
-                <div className="max-w-4xl space-y-6">
-                    <Reveal y={6}>
-                        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs">
-                            <span className="text-foreground">{site.name}</span>
-                            <span aria-hidden className="text-border-strong">
-                                /
-                            </span>
-                            <span>{site.headline.toLowerCase()}</span>
-                        </p>
-                    </Reveal>
-
+        <section aria-labelledby="hero-heading" className={cn(containers.page, 'pt-12 pb-14 sm:pt-16 sm:pb-20')}>
+            <Reveal immediate y={6}>
+                <p className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border border-border bg-card px-3 py-2 font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase">
+                    <span className="text-foreground">
+                        <span className="text-primary">[</span> {site.name} <span className="text-primary">]</span>
+                    </span>
+                    <span>{site.headline}</span>
+                </p>
+            </Reveal>
+            <div className="grid gap-10 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
+                <div className="space-y-8">
                     <RevealWords
                         id="hero-heading"
                         text={statement}
-                        className="text-4xl leading-[1.1] font-semibold tracking-tight text-foreground md:text-5xl lg:text-6xl"
+                        className="max-w-4xl font-display text-4xl leading-[1.05] text-foreground sm:text-5xl lg:text-6xl"
                     />
 
                     {site.short_bio && (
-                        <Reveal delay={0.2}>
+                        <Reveal immediate delay={0.2}>
                             <p className="max-w-2xl text-lg leading-relaxed">{site.short_bio}</p>
                         </Reveal>
                     )}
 
-                    <Reveal delay={0.3} className="flex flex-wrap items-center gap-3 pt-2">
+                    <Reveal immediate delay={0.3} className="flex flex-wrap items-center gap-3 pt-2">
                         <Button asChild size="lg">
                             {hasFeatured ? (
                                 <a href="#work">
@@ -172,39 +171,44 @@ function Hero({ hasFeatured }: { hasFeatured: boolean }) {
                             <Link href={contact()}>Hire me</Link>
                         </Button>
                     </Reveal>
-
-                    <Reveal delay={0.4} className="space-y-2">
-                        <AvailabilityBadge />
-                        {(site.location || site.timezone) && (
-                            <p className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs">
-                                {site.location && (
-                                    <span className="inline-flex items-center gap-1.5">
-                                        <MapPin className="size-3.5" aria-hidden /> {site.location}
-                                    </span>
-                                )}
-                                {site.timezone && (
-                                    <span className="inline-flex items-center gap-1.5">
-                                        <Clock className="size-3.5" aria-hidden /> {site.timezone}
-                                    </span>
-                                )}
-                            </p>
-                        )}
-                    </Reveal>
                 </div>
 
-                {site.avatar_url && (
-                    <Reveal delay={0.2} className="hidden lg:block">
+                <Reveal immediate delay={0.2} className="space-y-0 self-end">
+                    {site.avatar_url && (
                         <LoadingImage
                             src={site.avatar_url}
                             alt={`Portrait of ${site.name}`}
-                            width={256}
-                            height={320}
+                            width={288}
+                            height={360}
                             loading="eager"
-                            frameClassName="aspect-[4/5] w-full rounded-lg border border-border"
+                            fetchPriority="high"
+                            frameClassName="hidden aspect-[4/5] w-full border border-b-0 border-border lg:block"
                             className="object-cover"
                         />
-                    </Reveal>
-                )}
+                    )}
+                    <SpecList
+                        rows={[
+                            { term: 'status', value: <AvailabilityBadge withNote={false} /> },
+                            { term: 'note', value: site.availability.note },
+                            {
+                                term: 'location',
+                                value: site.location && (
+                                    <span className="inline-flex items-center gap-1.5">
+                                        <MapPin className="size-3.5 text-muted-foreground" aria-hidden /> {site.location}
+                                    </span>
+                                ),
+                            },
+                            {
+                                term: 'timezone',
+                                value: site.timezone && (
+                                    <span className="inline-flex items-center gap-1.5">
+                                        <Clock className="size-3.5 text-muted-foreground" aria-hidden /> {site.timezone}
+                                    </span>
+                                ),
+                            },
+                        ]}
+                    />
+                </Reveal>
             </div>
         </section>
     );
@@ -216,10 +220,10 @@ function ContactCta() {
     return (
         <section aria-labelledby="contact-cta-heading" className={cn(containers.page, 'pt-3 pb-24 sm:pt-4')}>
             <Reveal>
-                <div className="flex flex-col gap-8 rounded-2xl border border-border bg-card p-6 sm:p-10 md:flex-row md:items-end md:justify-between">
-                    <div className="max-w-xl space-y-3">
+                <div className="flex flex-col gap-8 border border-primary bg-card p-6 sm:p-10 md:flex-row md:items-end md:justify-between">
+                    <div className="max-w-2xl space-y-4">
                         <SectionLabel>contact</SectionLabel>
-                        <h2 id="contact-cta-heading" className="text-2xl font-semibold tracking-tight text-foreground">
+                        <h2 id="contact-cta-heading" className="font-display text-3xl leading-[1.1] text-foreground sm:text-4xl">
                             Have a system that needs building or fixing?
                         </h2>
                         <p className="leading-relaxed">

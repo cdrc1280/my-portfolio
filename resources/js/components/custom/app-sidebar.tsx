@@ -28,7 +28,7 @@ import {
     SidebarMenuItem,
     SidebarTrigger,
     useSidebar,
-} from '@/components/ui/sidebar';
+} from '@/components/custom/ui/sidebar';
 import { home } from '@/routes';
 import { dashboard } from '@/routes/admin';
 import { index as boardIndex } from '@/routes/admin/board';

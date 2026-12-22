@@ -16,8 +16,8 @@ export function PageHeader({ title, description, actions, size = 'default', clas
             <div className="space-y-1.5">
                 <h1
                     className={cn(
-                        'font-semibold tracking-tight text-balance',
-                        size === 'lg' ? 'text-3xl sm:text-4xl' : 'text-2xl',
+                        'font-display leading-tight text-balance',
+                        size === 'lg' ? 'text-4xl sm:text-5xl' : 'text-3xl',
                     )}
                 >
                     {title}

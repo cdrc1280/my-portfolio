@@ -30,7 +30,7 @@ Portfolio case studies. The most detailed content type on the site.
 
 ## Behavior
 
-- **Case study layout** (`public/projects/show.tsx`): sections run problem → my role → architecture → key decisions → challenges → results → gallery → client feedback, and empty ones are skipped. Each section is a `surface` panel (`Block`) so text never sits on the dot field. On `lg` and up the section label and title sit in a sticky left column. A row of jump links (`SectionNav`) under the header lists the sections that are present.
+- **Case study layout** (`public/projects/show.tsx`): sections run problem → my role → architecture → key decisions → challenges → results → gallery → client feedback, and empty ones are skipped. Each section is a `surface` panel (`Block`) so text never sits on the grid backdrop. Role, timeline and stack are a `SpecList` table. On `lg` and up the section label and title sit in a sticky left column. A row of jump links (`SectionNav`) under the header lists the sections that are present.
 - Each case study has a generated share card (`/og/projects/{slug}.png`) and `CreativeWork` JSON-LD (see [seo.md](seo.md)). The "Live site" button fires the `Project live site` analytics event.
 - The list order is the public order (`ReorderProjectsAction`).
 - The case study page shows the project's first publishable testimonial and a "next project" link (`NextProjectQuery`).

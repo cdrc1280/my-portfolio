@@ -20,17 +20,23 @@ function splitAccents(text: string): Array<{ text: string; accent: boolean }> {
     return words;
 }
 
-/** Fades and lifts its children into place the first time they scroll into view. Static with reduced motion. */
+/**
+ * Fades and lifts its children into place the first time they scroll into view. Static with reduced motion.
+ * `immediate` plays it as a CSS animation on page load instead, for the first screen: server-rendered content
+ * then shows without waiting for JavaScript (it is often the largest paint).
+ */
 export function Reveal({
     children,
     className,
     delay = 0,
     y = 12,
+    immediate = false,
 }: {
     children: ReactNode;
     className?: string;
     delay?: number;
     y?: number;
+    immediate?: boolean;
 }) {
     const ref = useRef<HTMLDivElement>(null);
     const [shown, setShown] = useState(false);
@@ -38,7 +44,7 @@ export function Reveal({
     useEffect(() => {
         const element = ref.current;
 
-        if (!element) {
+        if (!element || immediate) {
             return;
         }
 
@@ -54,12 +60,12 @@ export function Reveal({
         observer.observe(element);
 
         return () => observer.disconnect();
-    }, []);
+    }, [immediate]);
 
     return (
         <div
             ref={ref}
-            data-reveal={shown ? 'shown' : 'hidden'}
+            data-reveal={immediate ? 'load' : shown ? 'shown' : 'hidden'}
             className={className}
             style={{ '--reveal-y': `${y}px`, '--reveal-delay': `${delay}s` } as CSSProperties}
         >

@@ -47,16 +47,16 @@ export function SidePanel({
     return (
         <section
             aria-label={title}
-            className={cn('min-w-0 rounded-xl border bg-card p-5 text-card-foreground', className)}
+            className={cn('min-w-0 border border-border bg-card text-card-foreground', className)}
         >
-            <header className="mb-3 flex items-center justify-between gap-3">
-                <h2 className="flex items-center gap-2 text-sm font-medium">
+            <header className="flex min-h-10 items-center justify-between gap-3 border-b border-border px-5 py-2">
+                <h2 className="flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.12em] uppercase">
                     {Icon && <Icon className="size-4 text-muted-foreground" aria-hidden />}
                     {title}
                 </h2>
                 {action}
             </header>
-            {children}
+            <div className="p-5">{children}</div>
         </section>
     );
 }
@@ -68,9 +68,11 @@ export function StatGrid({ stats }: { stats: Stat[] }) {
     return (
         <dl className="grid grid-cols-2 gap-3">
             {stats.map((stat) => (
-                <div key={stat.label} className="rounded-lg border bg-background/40 p-3">
-                    <dt className="text-xs text-muted-foreground">{stat.label}</dt>
-                    <dd className="mt-1 text-xl font-semibold tabular-nums">{stat.value}</dd>
+                <div key={stat.label} className="border border-border bg-background p-3">
+                    <dt className="font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase">
+                        {stat.label}
+                    </dt>
+                    <dd className="mt-1.5 font-display text-2xl leading-none tabular-nums">{stat.value}</dd>
                     {stat.hint && <p className="mt-0.5 text-xs text-muted-foreground">{stat.hint}</p>}
                 </div>
             ))}

@@ -5,24 +5,24 @@ import AppLogoIcon from '@/components/custom/app-logo-icon';
 import { containers } from '@/components/custom/section';
 import { SocialLinks } from '@/components/custom/social-links';
 import { ThemeToggle } from '@/components/custom/theme-toggle';
-import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { Button } from '@/components/custom/ui/button';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/custom/ui/sheet';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { publicNavigation } from '@/layouts/public/navigation';
 import { cn, toUrl } from '@/lib/utils';
 import { home } from '@/routes';
 import { show as contact } from '@/routes/contact';
 
-/** Sticky, blurred site header: name on the left, navigation, theme toggle and "Hire me" on the right. */
+/** Sticky opaque top bar with a hairline rule: mono name on the left, navigation, theme toggle and "Hire me" on the right. */
 export function SiteHeader({ name }: { name: string }) {
     return (
-        <header className="sticky top-0 z-50 border-b border-border/80 bg-background/75 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
+        <header className="sticky top-0 z-50 border-b border-border bg-background">
             <div className={cn(containers.page, 'flex h-14 items-center justify-between gap-4')}>
                 <Link
                     href={home()}
-                    className="group flex items-center gap-2 rounded-md text-sm font-semibold tracking-tight text-foreground"
+                    className="group flex items-center gap-2 font-mono text-sm leading-none font-medium tracking-tight text-foreground"
                 >
-                    <AppLogoIcon className="size-6 text-primary transition-transform duration-200 group-hover:-translate-y-px" />
+                    <AppLogoIcon className="size-5 text-primary transition-transform duration-200 group-hover:-translate-y-px" />
                     {name}
                 </Link>
 
@@ -57,9 +57,12 @@ function NavLinks({ vertical = false }: { vertical?: boolean }) {
                             href={item.href}
                             aria-current={active ? 'page' : undefined}
                             className={cn(
-                                'block rounded-md px-3 py-2 text-sm transition-colors duration-150 hover:text-foreground',
-                                vertical && 'text-base',
-                                active ? 'text-primary' : 'text-muted-foreground',
+                                'block px-3 py-2 transition-colors duration-150 hover:text-foreground',
+                                vertical ? 'font-display text-2xl' : 'font-mono text-xs tracking-[0.08em] uppercase',
+                                // Active page: wrapped in accent brackets, like a selected option on a spec sheet.
+                                active
+                                    ? "text-foreground before:text-primary before:content-['['] after:text-primary after:content-[']']"
+                                    : 'text-muted-foreground',
                             )}
                         >
                             {item.title}
@@ -87,7 +90,9 @@ function MobileMenu() {
             </SheetTrigger>
             <SheetContent side="right" className="w-full max-w-xs">
                 <SheetHeader>
-                    <SheetTitle className="font-mono text-xs font-normal text-muted-foreground">{'// menu'}</SheetTitle>
+                    <SheetTitle className="font-mono text-xs font-normal tracking-[0.08em] text-muted-foreground uppercase">
+                        Menu
+                    </SheetTitle>
                 </SheetHeader>
                 <nav aria-label="Mobile" className="px-2">
                     <NavLinks vertical />

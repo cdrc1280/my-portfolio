@@ -17,8 +17,8 @@ import {
     ResponsiveDialogTrigger,
     useResponsiveDialogFormClass,
 } from '@/components/custom/responsive-dialog';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
+import { Button } from '@/components/custom/ui/button';
+import { Label } from '@/components/custom/ui/label';
 
 export default function DeleteUser() {
     return (

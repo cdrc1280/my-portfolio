@@ -1,4 +1,4 @@
-import { Skeleton } from '@/components/ui/skeleton';
+import { Skeleton } from '@/components/custom/ui/skeleton';
 
 type Variant = 'dashboard' | 'form' | 'detail' | 'list';
 

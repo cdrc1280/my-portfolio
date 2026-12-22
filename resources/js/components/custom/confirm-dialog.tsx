@@ -10,8 +10,8 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
     AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
-import { buttonVariants } from '@/components/ui/button';
+} from '@/components/custom/ui/alert-dialog';
+import { buttonVariants } from '@/components/custom/ui/button';
 
 type ConfirmDialogProps = {
     trigger: ReactNode;

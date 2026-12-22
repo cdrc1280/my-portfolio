@@ -40,12 +40,12 @@ export function LeadsSummary({ leads }: { leads: LeadStats }) {
             <dl className="grid grid-cols-2 gap-3">
                 <div className="rounded-lg border p-3">
                     <dt className="text-xs text-muted-foreground">Unread briefs</dt>
-                    <dd className="text-2xl font-semibold tabular-nums">{leads.unread}</dd>
+                    <dd className="font-display text-3xl leading-none tabular-nums">{leads.unread}</dd>
                 </div>
                 <div className="rounded-lg border p-3">
                     <dt className="text-xs text-muted-foreground">This week</dt>
                     <dd className="flex items-baseline gap-2">
-                        <span className="text-2xl font-semibold tabular-nums">{leads.this_week}</span>
+                        <span className="font-display text-3xl leading-none tabular-nums">{leads.this_week}</span>
                         <span className="inline-flex items-center gap-0.5 text-xs text-muted-foreground">
                             <Trend className="size-3.5" aria-hidden />
                             {leads.last_week} last week

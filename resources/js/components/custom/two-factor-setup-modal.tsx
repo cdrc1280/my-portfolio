@@ -12,9 +12,9 @@ import {
     ResponsiveDialogHeader,
     ResponsiveDialogTitle,
 } from '@/components/custom/responsive-dialog';
-import { Button } from '@/components/ui/button';
-import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';
-import { Spinner } from '@/components/ui/spinner';
+import { Button } from '@/components/custom/ui/button';
+import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/custom/ui/input-otp';
+import { Spinner } from '@/components/custom/ui/spinner';
 import { useAppearance } from '@/hooks/use-appearance';
 import { useClipboard } from '@/hooks/use-clipboard';
 import { OTP_MAX_LENGTH } from '@/hooks/use-two-factor-auth';

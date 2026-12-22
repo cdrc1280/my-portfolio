@@ -28,14 +28,14 @@ export function PostList({ posts, headingLevel = 'h2' }: { posts: PostCard[]; he
                                 <span className="block">{post.reading_minutes} min read</span>
                             </p>
                             <div className="space-y-2">
-                                <Heading className="text-lg font-semibold tracking-tight text-foreground transition-colors duration-150 group-hover:text-primary">
+                                <Heading className="font-display text-2xl leading-tight text-foreground transition-colors duration-150 group-hover:text-primary">
                                     <Link href={show(post.slug)} className="outline-none after:absolute after:inset-0">
                                         {post.title}
                                     </Link>
                                 </Heading>
                                 <p className="leading-relaxed">{post.excerpt}</p>
                                 <TagList tags={post.tags} className="pt-1" />
-                                <span className="inline-flex items-center gap-1 pt-1 text-sm font-medium text-primary">
+                                <span className="inline-flex items-center gap-1 pt-1 font-mono text-xs tracking-[0.08em] text-primary uppercase">
                                     Read post
                                     <ArrowRight
                                         className="size-4 transition-transform duration-150 group-hover:translate-x-0.5"

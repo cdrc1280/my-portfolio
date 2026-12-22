@@ -1,10 +1,10 @@
 import { Plus, Trash2 } from 'lucide-react';
 import { useId } from 'react';
 import InputError from '@/components/custom/input-error';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
+import { Button } from '@/components/custom/ui/button';
+import { Input } from '@/components/custom/ui/input';
+import { Label } from '@/components/custom/ui/label';
+import { Textarea } from '@/components/custom/ui/textarea';
 import { cn } from '@/lib/utils';
 
 type Column<TRow> = {

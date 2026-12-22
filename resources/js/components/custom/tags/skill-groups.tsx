@@ -9,7 +9,7 @@ export function SkillGroups({ groups }: { groups: SkillGroup[] }) {
             <dl className="space-y-6">
                 {groups.map((group) => (
                     <div key={group.category} className="space-y-2.5">
-                        <dt className="font-mono text-xs text-foreground">{group.label.toLowerCase()}</dt>
+                        <dt className="font-mono text-xs tracking-[0.12em] text-foreground uppercase">{group.label}</dt>
                         <dd>
                             <ul className="flex flex-wrap gap-1.5" aria-label={group.label}>
                                 {group.skills.map((skill) => (

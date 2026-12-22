@@ -2,7 +2,7 @@ import { router } from '@inertiajs/react';
 import { RotateCcw } from 'lucide-react';
 import type { ErrorInfo, ReactNode } from 'react';
 import { Component } from 'react';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/custom/ui/button';
 
 type Props = { children: ReactNode };
 type State = { error: Error | null };
@@ -50,7 +50,7 @@ export class AppErrorBoundary extends Component<Props, State> {
                     <p className="font-mono text-xs">
                         <span className="text-primary">{'// '}</span>error
                     </p>
-                    <h1 className="text-4xl font-semibold tracking-tight text-foreground">
+                    <h1 className="font-display text-4xl leading-[1.05] text-foreground">
                         This page couldn&apos;t be shown
                     </h1>
                     <p className="text-lg leading-relaxed">

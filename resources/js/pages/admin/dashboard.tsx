@@ -20,7 +20,7 @@ import { LeadsSummary } from '@/components/custom/dashboard/leads-summary';
 import { UpcomingCalls, UpcomingCallsSkeleton } from '@/components/custom/dashboard/upcoming-calls';
 import { GitHubActivity, GitHubActivitySkeleton } from '@/components/custom/github/github-activity';
 import { PageHeader } from '@/components/custom/page-header';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/custom/ui/button';
 import { dashboard } from '@/routes/admin';
 import { index as messagesIndex } from '@/routes/admin/messages';
 import { create as createPost, index as postsIndex } from '@/routes/admin/posts';
@@ -183,12 +183,12 @@ function StatTile({
     return (
         <Link
             href={href}
-            className="group min-w-0 rounded-xl border bg-card p-5 transition-colors hover:border-foreground/20 xl:col-span-3"
+            className="group min-w-0 border border-border bg-card p-5 transition-colors duration-150 hover:border-primary xl:col-span-3"
         >
             <div className="flex items-start justify-between gap-4">
                 <div>
-                    <p className="text-sm text-muted-foreground">{label}</p>
-                    <p className="mt-1 text-3xl font-semibold tabular-nums">{value}</p>
+                    <p className="font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase">{label}</p>
+                    <p className="mt-2 font-display text-4xl leading-none tabular-nums">{value}</p>
                     {detail && <p className="mt-1 text-xs text-muted-foreground">{detail}</p>}
                 </div>
                 <Icon className="size-5 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden />

@@ -2,8 +2,8 @@ import { X } from 'lucide-react';
 import { useId } from 'react';
 import { useObjectUrl } from '@/components/custom/image-upload-field';
 import InputError from '@/components/custom/input-error';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
+import { Button } from '@/components/custom/ui/button';
+import { Label } from '@/components/custom/ui/label';
 import type { AdminProject } from '@/types/domains/projects';
 
 type GalleryFieldProps = {

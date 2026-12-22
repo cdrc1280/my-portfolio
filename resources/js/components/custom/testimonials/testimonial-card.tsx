@@ -15,9 +15,9 @@ export function TestimonialCard({
     const attribution = [testimonial.author_role, testimonial.company].filter(Boolean).join(', ');
 
     return (
-        <figure className="flex h-full flex-col gap-5 rounded-lg border border-border bg-card p-6">
+        <figure className="flex h-full flex-col gap-5 border border-border bg-card p-5 sm:p-6">
             <Quote className="size-5 text-primary" aria-hidden />
-            <blockquote className="flex-1 leading-relaxed text-foreground">“{testimonial.quote}”</blockquote>
+            <blockquote className="flex-1 text-lg leading-relaxed text-foreground">“{testimonial.quote}”</blockquote>
             <figcaption className="flex items-center gap-3">
                 {testimonial.photo_url && (
                     <LoadingImage

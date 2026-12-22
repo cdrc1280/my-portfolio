@@ -2,7 +2,7 @@ import { Head, Link, router, setLayoutProps } from '@inertiajs/react';
 import { ArrowLeft, ClipboardList, Mail, MailOpen, Trash2, User } from 'lucide-react';
 import { AdminSplit, FactList, SidePanel } from '@/components/custom/admin-split';
 import { ConfirmDialog } from '@/components/custom/confirm-dialog';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/custom/ui/button';
 import { formatDateTime } from '@/lib/format';
 import { destroy, index, show, unread } from '@/routes/admin/messages';
 import type { ContactMessage } from '@/types/domains/contact';
@@ -87,7 +87,7 @@ export default function ShowMessage({ message }: { message: ContactMessage }) {
                 >
                     <article className="min-w-0 space-y-4 rounded-xl border p-4 sm:p-6">
                         <header className="space-y-1 border-b pb-4">
-                            <h1 className="text-xl font-semibold tracking-tight">
+                            <h1 className="font-display text-2xl leading-tight">
                                 {message.project_type ?? 'General enquiry'}
                             </h1>
                             <p className="text-sm break-words">
