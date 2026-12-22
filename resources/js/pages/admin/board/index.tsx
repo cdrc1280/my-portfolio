@@ -1,5 +1,5 @@
 import { Head } from '@inertiajs/react';
-import { PageHeader } from '@/components/custom/page-header';
+import { PageHeader } from '@/components/admin/page-header';
 import { index } from '@/routes/admin/board';
 import type { SelectOption } from '@/types';
 import type { BoardColumn, CardPriority, CardStatus } from '@/types/domains/board';

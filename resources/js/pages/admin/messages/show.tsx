@@ -1,8 +1,8 @@
 import { Head, Link, router, setLayoutProps } from '@inertiajs/react';
 import { ArrowLeft, ClipboardList, Mail, MailOpen, Trash2, User } from 'lucide-react';
-import { AdminSplit, FactList, SidePanel } from '@/components/custom/admin-split';
-import { ConfirmDialog } from '@/components/custom/confirm-dialog';
-import { Button } from '@/components/custom/ui/button';
+import { AdminSplit, FactList, SidePanel } from '@/components/admin/admin-split';
+import { ConfirmDialog } from '@/components/form/confirm-dialog';
+import { Button } from '@/components/ui/button';
 import { formatDateTime } from '@/lib/format';
 import { destroy, index, show, unread } from '@/routes/admin/messages';
 import type { ContactMessage } from '@/types/domains/contact';

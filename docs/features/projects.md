@@ -41,7 +41,7 @@ Portfolio case studies. The most detailed content type on the site.
 
 - Controllers: `app/Domains/Projects/Controllers/Admin/ProjectController.php`, `app/Domains/Projects/Controllers/Public/ProjectController.php` · routes: `routes/projects.php`
 - Domain: `app/Domains/Projects`: `Data/ProjectData` (raw folder-tree text with `folderTree()`, `completeMetrics()`), `Actions/*` (create, update, delete, reorder, `SyncProjectMediaAction`), `Queries/ProjectQueries` and `NextProjectQuery`, `Resources/{ProjectCard,Project,AdminProject}Resource`, `ProjectStatus`, `ProjectQueryBuilder`, `Support/FolderTree.php`
-- Frontend: `components/custom/projects/*`, `pages/admin/projects/*` (page + its private components), `pages/public/projects/*` (page + its private components), `types/domains/projects.ts`, `hooks/use-project-form.ts`
+- Frontend: `components/projects/*`, `pages/admin/projects/*` (page + its private components), `pages/public/projects/*` (page + its private components), `types/domains/projects.ts`, `hooks/use-project-form.ts`
 
 ## Tests
 

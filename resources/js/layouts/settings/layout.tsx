@@ -1,10 +1,10 @@
 import { Link, usePage } from '@inertiajs/react';
 import { ShieldCheck, UserRound } from 'lucide-react';
 import type { PropsWithChildren } from 'react';
-import { FactList, SidePanel, TipList } from '@/components/custom/admin-split';
-import Heading from '@/components/custom/heading';
-import { Button } from '@/components/custom/ui/button';
-import { Separator } from '@/components/custom/ui/separator';
+import { FactList, SidePanel, TipList } from '@/components/admin/admin-split';
+import Heading from '@/components/admin/heading';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { formatDate } from '@/lib/format';
 import { cn, toUrl } from '@/lib/utils';

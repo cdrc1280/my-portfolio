@@ -1,11 +1,11 @@
 import { usePage } from '@inertiajs/react';
-import { LoadingImage } from '@/components/custom/loading-image';
-import { PageIntro } from '@/components/custom/page-intro';
-import { Prose } from '@/components/custom/prose';
-import { Reveal } from '@/components/custom/reveal';
-import { containers, panelPadding, surface } from '@/components/custom/section';
-import { JsonLd, Seo } from '@/components/custom/seo';
-import { TagList } from '@/components/custom/tag-list';
+import { LoadingImage } from '@/components/content/loading-image';
+import { PageIntro } from '@/components/content/page-intro';
+import { Prose } from '@/components/content/prose';
+import { Reveal } from '@/components/content/reveal';
+import { containers, panelPadding, surface } from '@/components/content/section';
+import { JsonLd, Seo } from '@/components/content/seo';
+import { TagList } from '@/components/content/tag-list';
 import { formatDate } from '@/lib/format';
 import { cn } from '@/lib/utils';
 import { index, show } from '@/routes/blog';

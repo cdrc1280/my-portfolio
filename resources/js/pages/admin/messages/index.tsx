@@ -1,9 +1,9 @@
 import { Head, Link } from '@inertiajs/react';
 import { Inbox, Lightbulb } from 'lucide-react';
-import { AdminSplit, BreakdownList, countBy, SidePanel, StatGrid, TipList } from '@/components/custom/admin-split';
-import { MessageList } from '@/components/custom/contact/message-list';
-import { PageHeader } from '@/components/custom/page-header';
-import { Pagination } from '@/components/custom/pagination';
+import { AdminSplit, BreakdownList, countBy, SidePanel, StatGrid, TipList } from '@/components/admin/admin-split';
+import { PageHeader } from '@/components/admin/page-header';
+import { MessageList } from '@/components/contact/message-list';
+import { Pagination } from '@/components/content/pagination';
 import { cn } from '@/lib/utils';
 import { index } from '@/routes/admin/messages';
 import type { Paginated } from '@/types';

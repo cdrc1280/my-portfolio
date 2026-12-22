@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { FormDialog } from '@/components/custom/form-dialog';
-import { FormField } from '@/components/custom/form-field';
-import { ImageUploadField } from '@/components/custom/image-upload-field';
-import { Input } from '@/components/custom/ui/input';
+import { FormDialog } from '@/components/form/form-dialog';
+import { FormField } from '@/components/form/form-field';
+import { ImageUploadField } from '@/components/form/image-upload-field';
+import { Input } from '@/components/ui/input';
 import { useDialogForm } from '@/hooks/use-dialog-form';
 import { store, update } from '@/routes/admin/certificates';
 import type { Certificate } from '@/types/domains/experience';

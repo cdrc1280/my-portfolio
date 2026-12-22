@@ -45,7 +45,7 @@ Unread and total counts, a project-type breakdown for the current page, how many
 
 - Controllers: `app/Domains/Contact/Controllers/Admin/MessageController.php`, `app/Domains/Contact/Controllers/Public/ContactController.php` · routes: `routes/contact.php`
 - Domain: `app/Domains/Contact`: `Data/ContactMessageData` (honeypot via `isSpam()`), `Actions/SubmitContactMessageAction` (hashes the IP passed by the controller), mark read/unread, mark-all-read and delete actions, `Queries/ContactMessageQueries`, `Resources/ContactMessageResource`, `Resources/ContactNotificationResource`, events, listeners, notifications, enums (`BudgetRange`, `Currency`, …), `ContactMessageQueryBuilder`
-- Frontend: `components/custom/contact/*`, `components/custom/notification-bell.tsx` (in `app-sidebar-header.tsx`; uses `components/custom/ui/drawer`), `pages/admin/messages/*` (page + its private components), `types/domains/contact.ts`
+- Frontend: `components/contact/*`, `components/layout/notification-bell.tsx` (in `app-sidebar-header.tsx`; uses `components/ui/drawer`), `pages/admin/messages/*` (page + its private components), `types/domains/contact.ts`
 
 ## Tests
 

@@ -1,8 +1,8 @@
 import { Head, Link } from '@inertiajs/react';
 import { FolderKanban, Plus } from 'lucide-react';
-import { EmptyState } from '@/components/custom/empty-state';
-import { PageHeader } from '@/components/custom/page-header';
-import { Button } from '@/components/custom/ui/button';
+import { PageHeader } from '@/components/admin/page-header';
+import { EmptyState } from '@/components/feedback/empty-state';
+import { Button } from '@/components/ui/button';
 import { create, index } from '@/routes/admin/projects';
 import type { AdminProject } from '@/types/domains/projects';
 import { AdminProjectList } from './admin-project-list';

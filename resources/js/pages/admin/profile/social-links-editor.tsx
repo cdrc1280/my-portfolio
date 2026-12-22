@@ -1,9 +1,9 @@
 import { router } from '@inertiajs/react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
-import { SocialIcon } from '@/components/custom/social-icon';
-import { SortableList } from '@/components/custom/sortable-list';
-import { Button } from '@/components/custom/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/custom/ui/card';
+import { SortableList } from '@/components/admin/sortable-list';
+import { SocialIcon } from '@/components/content/social-icon';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useReorder } from '@/hooks/use-reorder';
 import { destroy, reorder } from '@/routes/admin/social-links';
 import type { SelectOption, SocialPlatform } from '@/types';

@@ -1,4 +1,4 @@
-import type { FolderNode } from '@/components/custom/folder-tree';
+import type { FolderNode } from '@/components/admin/folder-tree';
 import type { Tag } from '@/types';
 
 /** App\Domains\Projects\Enums\ProjectStatus */

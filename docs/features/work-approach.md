@@ -17,7 +17,7 @@ Number of principles and how many have a snippet, plus tips.
 
 - Controllers: `app/Domains/WorkApproach/Controllers/Admin/WorkApproachController.php` · routes: `routes/work-approach.php`
 - Domain: `app/Domains/WorkApproach`: `Data/WorkApproachData`, CRUD and reorder actions, `Queries/WorkApproachQueries`, `Resources/WorkApproachResource`
-- Frontend: `components/custom/work-approach/*`, `pages/admin/work-approaches/*` (page + its private components), `types/domains/work-approach.ts`
+- Frontend: `components/work-approach/*`, `pages/admin/work-approaches/*` (page + its private components), `types/domains/work-approach.ts`
 
 ## Tests
 

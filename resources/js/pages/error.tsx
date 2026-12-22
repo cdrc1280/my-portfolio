@@ -1,8 +1,8 @@
 import { Head } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
-import { GridBackdrop } from '@/components/custom/grid-backdrop';
-import { SectionLabel } from '@/components/custom/section-label';
-import { Button } from '@/components/custom/ui/button';
+import { SectionLabel } from '@/components/content/section-label';
+import { GridBackdrop } from '@/components/layout/grid-backdrop';
+import { Button } from '@/components/ui/button';
 import { home } from '@/routes';
 
 type Message = { title: string; description: string };

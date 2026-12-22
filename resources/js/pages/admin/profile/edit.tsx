@@ -1,10 +1,10 @@
 import { Head, Link } from '@inertiajs/react';
 import { CheckCircle2, Circle, ExternalLink, IdCard, ListChecks } from 'lucide-react';
-import { AdminSplit, SidePanel } from '@/components/custom/admin-split';
-import { AvailabilityBadge } from '@/components/custom/availability-badge';
-import { PageHeader } from '@/components/custom/page-header';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/custom/ui/avatar';
-import { Button } from '@/components/custom/ui/button';
+import { AdminSplit, SidePanel } from '@/components/admin/admin-split';
+import { PageHeader } from '@/components/admin/page-header';
+import { AvailabilityBadge } from '@/components/content/availability-badge';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
 import { home } from '@/routes';
 import { edit } from '@/routes/admin/profile';
 import type { AvailabilityStatus, SelectOption, SocialPlatform } from '@/types';

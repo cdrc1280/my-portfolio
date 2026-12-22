@@ -1,10 +1,10 @@
 import { usePage } from '@inertiajs/react';
 import type { ReactNode } from 'react';
-import { AssistantWidget } from '@/components/custom/assistant/assistant-widget';
-import { GridBackdrop } from '@/components/custom/grid-backdrop';
-import { PageSkeleton } from '@/components/custom/page-skeleton';
-import { SiteFooter } from '@/components/custom/site-footer';
-import { SiteHeader } from '@/components/custom/site-header';
+import { AssistantWidget } from '@/components/assistant/assistant-widget';
+import { PageSkeleton } from '@/components/feedback/page-skeleton';
+import { GridBackdrop } from '@/components/layout/grid-backdrop';
+import { SiteFooter } from '@/components/layout/site-footer';
+import { SiteHeader } from '@/components/layout/site-header';
 import { usePageTransition } from '@/hooks/use-page-transition';
 
 /**

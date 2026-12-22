@@ -1,12 +1,12 @@
 // Components
 import { Form, Head } from '@inertiajs/react';
 import { LoaderCircle } from 'lucide-react';
-import InputError from '@/components/custom/input-error';
-import { RequiredMark } from '@/components/custom/required-mark';
-import TextLink from '@/components/custom/text-link';
-import { Button } from '@/components/custom/ui/button';
-import { Input } from '@/components/custom/ui/input';
-import { Label } from '@/components/custom/ui/label';
+import TextLink from '@/components/content/text-link';
+import InputError from '@/components/form/input-error';
+import { RequiredMark } from '@/components/form/required-mark';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { login } from '@/routes';
 import { email } from '@/routes/password';
 
@@ -15,7 +15,14 @@ export default function ForgotPassword({ status }: { status?: string }) {
         <>
             <Head title="Forgot password" />
 
-            {status && <div className="mb-4 text-center text-sm font-medium text-green-600">{status}</div>}
+            {status && (
+                <div
+                    role="status"
+                    className="mb-4 border border-l-4 border-border border-l-primary bg-card px-3 py-2 text-sm text-foreground"
+                >
+                    {status}
+                </div>
+            )}
 
             <div className="space-y-6">
                 <Form {...email.form()} noValidate>

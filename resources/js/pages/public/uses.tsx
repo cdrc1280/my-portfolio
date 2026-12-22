@@ -1,9 +1,9 @@
 import { ExternalLink } from 'lucide-react';
-import { PageIntro } from '@/components/custom/page-intro';
-import { Reveal } from '@/components/custom/reveal';
-import { containers, measure, panelPadding, surface } from '@/components/custom/section';
-import { SectionLabel } from '@/components/custom/section-label';
-import { Seo } from '@/components/custom/seo';
+import { PageIntro } from '@/components/content/page-intro';
+import { Reveal } from '@/components/content/reveal';
+import { containers, measure, panelPadding, surface } from '@/components/content/section';
+import { SectionLabel } from '@/components/content/section-label';
+import { Seo } from '@/components/content/seo';
 import { cn } from '@/lib/utils';
 import { page as shareCard } from '@/routes/og';
 import type { UsesItem } from '@/types/domains/uses';

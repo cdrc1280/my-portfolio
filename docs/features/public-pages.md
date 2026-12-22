@@ -17,7 +17,7 @@ Which modules feed each public page. Update this when a page gains or loses a se
 
 ## Layout: panels over the grid backdrop
 
-All body content sits on panels so text never lies directly on the drafting grid. The tokens are in `components/custom/section.tsx`:
+All body content sits on panels so text never lies directly on the drafting grid. The tokens are in `components/content/section.tsx`:
 
 - `surface`: an opaque panel in the page colour with a hairline edge. `bg-card` boxes inside it still stand out.
 - `panelPadding`: the standard panel padding. `specBox`: a single box inside a panel (service, habit, step).
@@ -34,9 +34,11 @@ All body content sits on panels so text never lies directly on the drafting grid
 
 `layouts/public/navigation.ts` hides pages that have nothing to show. Blog follows the Settings switch. Services and Uses follow the shared `content` prop (`HandleInertiaRequests`: does each have at least one item). The routes stay reachable; they're just not linked.
 
+On phones (below `md`) the header shows a menu button that opens a full-height sheet: name and close button, the availability badge, numbered page rows (current page marked by an accent edge), then "Hire me" and the social links. It closes when a visit starts.
+
 ## Theme
 
-Dark by default. Light mode uses a soft off-white page (`#f6f4f1`) with slightly lighter cards instead of pure white. Emerald text keeps ≥4.5:1 contrast on it (tokens in `resources/css/app.css`; `theme-color` in `app.blade.php` and `use-appearance.tsx`). The public header and the admin top bar share one setting (`appearance` in localStorage and a cookie), so switching either one switches both; other open tabs follow at once through the `storage` event.
+Dark by default. Light mode uses a paper-grey page (`#f4f4f1`) with slightly lighter cards instead of pure white. The orange accent keeps ≥4.5:1 contrast on it (tokens in `resources/css/app.css`; `theme-color` in `app.blade.php` and `use-appearance.tsx`). The public header and the admin top bar share one setting (`appearance` in localStorage and a cookie), so switching either one switches both; other open tabs follow at once through the `storage` event.
 
 All public pages also show the ["Ask about me" assistant](assistant.md) button while it's enabled.
 

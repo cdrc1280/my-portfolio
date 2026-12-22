@@ -12,15 +12,15 @@ import {
     Sparkles,
     Users,
 } from 'lucide-react';
-import { MessageList } from '@/components/custom/contact/message-list';
-import { AvailabilityControl } from '@/components/custom/dashboard/availability-control';
-import { BentoTile } from '@/components/custom/dashboard/bento-tile';
-import { ContentHealth } from '@/components/custom/dashboard/content-health';
-import { LeadsSummary } from '@/components/custom/dashboard/leads-summary';
-import { UpcomingCalls, UpcomingCallsSkeleton } from '@/components/custom/dashboard/upcoming-calls';
-import { GitHubActivity, GitHubActivitySkeleton } from '@/components/custom/github/github-activity';
-import { PageHeader } from '@/components/custom/page-header';
-import { Button } from '@/components/custom/ui/button';
+import { PageHeader } from '@/components/admin/page-header';
+import { MessageList } from '@/components/contact/message-list';
+import { AvailabilityControl } from '@/components/dashboard/availability-control';
+import { BentoTile } from '@/components/dashboard/bento-tile';
+import { ContentHealth } from '@/components/dashboard/content-health';
+import { LeadsSummary } from '@/components/dashboard/leads-summary';
+import { UpcomingCalls, UpcomingCallsSkeleton } from '@/components/dashboard/upcoming-calls';
+import { GitHubActivity, GitHubActivitySkeleton } from '@/components/github/github-activity';
+import { Button } from '@/components/ui/button';
 import { dashboard } from '@/routes/admin';
 import { index as messagesIndex } from '@/routes/admin/messages';
 import { create as createPost, index as postsIndex } from '@/routes/admin/posts';

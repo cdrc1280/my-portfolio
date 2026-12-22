@@ -1,8 +1,8 @@
 import { Link } from '@inertiajs/react';
 import { ArrowRight, Newspaper } from 'lucide-react';
-import { EmptyState } from '@/components/custom/empty-state';
-import { Reveal } from '@/components/custom/reveal';
-import { TagList } from '@/components/custom/tag-list';
+import { Reveal } from '@/components/content/reveal';
+import { TagList } from '@/components/content/tag-list';
+import { EmptyState } from '@/components/feedback/empty-state';
 import { formatDate } from '@/lib/format';
 import { show } from '@/routes/blog';
 import type { PostCard } from '@/types/domains/blog';

@@ -1,4 +1,4 @@
-import { LoadingImage } from '@/components/custom/loading-image';
+import { LoadingImage } from '@/components/content/loading-image';
 import type { ProjectImage } from '@/types/domains/projects';
 
 /** Screenshots: bordered, rounded, lazy-loaded; each opens full size in a new tab. */

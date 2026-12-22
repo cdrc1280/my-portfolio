@@ -1,12 +1,12 @@
 import { Form, Head } from '@inertiajs/react';
 import ProfileController from '@/actions/App/Domains/Account/Controllers/Settings/ProfileController';
-import DeleteUser from '@/components/custom/delete-user';
-import Heading from '@/components/custom/heading';
-import InputError from '@/components/custom/input-error';
-import { RequiredMark } from '@/components/custom/required-mark';
-import { Button } from '@/components/custom/ui/button';
-import { Input } from '@/components/custom/ui/input';
-import { Label } from '@/components/custom/ui/label';
+import DeleteUser from '@/components/admin/delete-user';
+import Heading from '@/components/admin/heading';
+import InputError from '@/components/form/input-error';
+import { RequiredMark } from '@/components/form/required-mark';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { useAuthUser } from '@/hooks/use-auth-user';
 import { edit } from '@/routes/profile';
 export default function Profile() {

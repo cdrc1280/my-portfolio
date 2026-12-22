@@ -1,10 +1,10 @@
 import { Link } from '@inertiajs/react';
 import { X } from 'lucide-react';
-import { Hint } from '@/components/custom/hint';
-import { PageIntro } from '@/components/custom/page-intro';
-import { Pagination } from '@/components/custom/pagination';
-import { containers, measure, panelPadding, surface } from '@/components/custom/section';
-import { Seo } from '@/components/custom/seo';
+import { PageIntro } from '@/components/content/page-intro';
+import { Pagination } from '@/components/content/pagination';
+import { containers, measure, panelPadding, surface } from '@/components/content/section';
+import { Seo } from '@/components/content/seo';
+import { Hint } from '@/components/feedback/hint';
 import { cn } from '@/lib/utils';
 import { index } from '@/routes/blog';
 import { page as shareCard } from '@/routes/og';

@@ -2,7 +2,7 @@
 
 A free chat widget on every public page. It answers visitors' questions only from this site's content. There is **no AI service**: no API key, no cost, and it cannot invent anything.
 
-- **Public:** a floating "Ask about {first name}" button with the site's strata logo mark, so it reads as a site feature rather than a live chat (`components/custom/assistant/assistant-widget.tsx`, mounted in `public-layout.tsx`). The panel header shows the owner's avatar (the logo mark when none is set) and says "Automated · answers come only from this site". The widget calls `POST /assistant` (`assistant.ask`, `throttle:assistant` = 20 per minute per IP).
+- **Public:** a floating "Ask about {first name}" button with the site's strata logo mark, so it reads as a site feature rather than a live chat (`components/assistant/assistant-widget.tsx`, mounted in `public-layout.tsx`). The panel header shows the owner's avatar (the logo mark when none is set) and says "Automated · answers come only from this site". The widget calls `POST /assistant` (`assistant.ask`, `throttle:assistant` = 20 per minute per IP).
 - **Admin:** Settings → Features → "Ask about me" assistant (`profiles.assistant_enabled`, on by default). When it's off, the button is hidden and the endpoint returns 404.
 
 ## How it answers
@@ -26,7 +26,7 @@ To cover a new kind of question, add a topic pattern and a reply method. A langu
 
 ## Code
 
-`app/Domains/Assistant` (`AnswerQuestionQuery`, `AssistantReply`), `app/Domains/Assistant/Controllers/Public/AssistantController.php` (`routes/assistant.php`), rate limiter in `AppServiceProvider`, `resources/js/components/custom/assistant/*`, `resources/js/types/domains/assistant.ts`
+`app/Domains/Assistant` (`AnswerQuestionQuery`, `AssistantReply`), `app/Domains/Assistant/Controllers/Public/AssistantController.php` (`routes/assistant.php`), rate limiter in `AppServiceProvider`, `resources/js/components/assistant/*`, `resources/js/types/domains/assistant.ts`
 
 ## Tests
 

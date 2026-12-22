@@ -3,10 +3,10 @@ import { StrictMode, startTransition } from 'react';
 import type { ReactNode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import type { ToastClassnames } from 'sonner';
-import { AppErrorBoundary } from '@/components/custom/app-error-boundary';
-import { HttpErrorFallback } from '@/components/custom/http-error-fallback';
-import { Toaster } from '@/components/custom/ui/sonner';
-import { TooltipProvider } from '@/components/custom/ui/tooltip';
+import { AppErrorBoundary } from '@/components/feedback/app-error-boundary';
+import { HttpErrorFallback } from '@/components/feedback/http-error-fallback';
+import { Toaster } from '@/components/ui/sonner';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import { initializeTheme } from '@/hooks/use-appearance';
 import AdminLayout from '@/layouts/admin-layout';
 import AuthLayout from '@/layouts/auth-layout';
@@ -16,7 +16,7 @@ import SettingsLayout from '@/layouts/settings/layout';
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
 /**
- * Toast look: a flat panel with a hairline edge, a coloured left rule and icon per type. Sonner's own styles use attribute
+ * Toast look: a flat panel with a hairline edge, a coloured left rule and icon per type (success in the accent, info neutral). Sonner's own styles use attribute
  * selectors, so these need `!` to win. The accent is a border, not a pseudo-element: Sonner uses the
  * toast's ::before and ::after for its own hover areas.
  */
@@ -27,10 +27,10 @@ const toastClassNames: ToastClassnames = {
     description: 'text-xs! text-muted-foreground!',
     closeButton:
         'top-3! right-2! left-auto! translate-x-0! translate-y-0! rounded-none! border-0! bg-transparent! text-muted-foreground! hover:bg-muted! hover:text-foreground!',
-    success: 'border-l-emerald-600! [&_[data-icon]]:text-emerald-600 dark:[&_[data-icon]]:text-emerald-400',
+    success: 'border-l-primary! [&_[data-icon]]:text-primary',
     error: 'border-l-destructive! [&_[data-icon]]:text-destructive',
     warning: 'border-l-amber-500! [&_[data-icon]]:text-amber-600 dark:[&_[data-icon]]:text-amber-400',
-    info: 'border-l-primary! [&_[data-icon]]:text-primary',
+    info: 'border-l-foreground! [&_[data-icon]]:text-foreground',
 };
 
 /** Providers every page shares: tooltips, the error boundary and toasts. */

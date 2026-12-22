@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import { FormDialog } from '@/components/custom/form-dialog';
-import { FormField } from '@/components/custom/form-field';
-import { IconSelect } from '@/components/custom/icon-select';
-import { Input } from '@/components/custom/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/custom/ui/select';
+import { FormDialog } from '@/components/form/form-dialog';
+import { FormField } from '@/components/form/form-field';
+import { IconSelect } from '@/components/form/icon-select';
+import { Input } from '@/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useDialogForm } from '@/hooks/use-dialog-form';
 import { store, update } from '@/routes/admin/tags';
 import type { SelectOption, TagCategory } from '@/types';

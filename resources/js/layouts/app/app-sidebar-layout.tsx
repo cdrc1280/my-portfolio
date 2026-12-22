@@ -1,8 +1,8 @@
-import { AdminPageSkeleton } from '@/components/custom/admin-page-skeleton';
-import { AppContent } from '@/components/custom/app-content';
-import { AppShell } from '@/components/custom/app-shell';
-import { AppSidebar } from '@/components/custom/app-sidebar';
-import { AppSidebarHeader } from '@/components/custom/app-sidebar-header';
+import { AdminPageSkeleton } from '@/components/feedback/admin-page-skeleton';
+import { AppContent } from '@/components/layout/app-content';
+import { AppShell } from '@/components/layout/app-shell';
+import { AppSidebar } from '@/components/layout/app-sidebar';
+import { AppSidebarHeader } from '@/components/layout/app-sidebar-header';
 import { usePageTransition } from '@/hooks/use-page-transition';
 import type { AppLayoutProps } from '@/types';
 

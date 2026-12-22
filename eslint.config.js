@@ -16,7 +16,7 @@ import tseslint from 'typescript-eslint';
 const layoutZones = ['components', 'hooks', 'lib', 'types', 'layouts'].map((dir) => ({
     target: `./resources/js/${dir}`,
     from: './resources/js/pages',
-    message: 'Shared code must not depend on pages. Move what both need into components/custom or lib/.',
+    message: 'Shared code must not depend on pages. Move what both need into components/ or lib/.',
 }));
 
 export default tseslint.config(

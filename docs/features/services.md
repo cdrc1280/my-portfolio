@@ -33,7 +33,7 @@ Number of services and process steps, starting rate, number of engagement types,
 
 - Controllers: `app/Domains/Services/Controllers/Admin/ServiceController.php`, `app/Domains/Services/Controllers/Public/ServicesController.php` · routes: `routes/services.php`
 - Domain: `app/Domains/Services`: `Data/ServiceData`, CRUD and reorder actions, `Queries/ServiceQueries`, `Resources/ServiceResource`. Engagement settings: `Profile/Data/EngagementSettingsData`, `Profile/Actions/UpdateEngagementSettingsAction`, `Profile/Resources/EngagementSettingsResource`
-- Frontend: `components/custom/services/*`, `pages/admin/services/*` (page + its private components), `types/domains/services.ts`
+- Frontend: `components/services/*`, `pages/admin/services/*` (page + its private components), `types/domains/services.ts`
 
 ## Tests
 

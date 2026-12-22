@@ -1,10 +1,10 @@
 import { useForm } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
-import { FormDialog } from '@/components/custom/form-dialog';
-import { FormField } from '@/components/custom/form-field';
-import { Input } from '@/components/custom/ui/input';
-import { Textarea } from '@/components/custom/ui/textarea';
+import { FormDialog } from '@/components/form/form-dialog';
+import { FormField } from '@/components/form/form-field';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { succeeded } from '@/lib/form-result';
 import { store, update } from '@/routes/admin/education';
 import type { Education } from '@/types/domains/experience';

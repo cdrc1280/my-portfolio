@@ -1,13 +1,13 @@
 import { Form, Head } from '@inertiajs/react';
-import InputError from '@/components/custom/input-error';
-import PasswordInput from '@/components/custom/password-input';
-import { RequiredMark } from '@/components/custom/required-mark';
-import TextLink from '@/components/custom/text-link';
-import { Button } from '@/components/custom/ui/button';
-import { Checkbox } from '@/components/custom/ui/checkbox';
-import { Input } from '@/components/custom/ui/input';
-import { Label } from '@/components/custom/ui/label';
-import { Spinner } from '@/components/custom/ui/spinner';
+import TextLink from '@/components/content/text-link';
+import InputError from '@/components/form/input-error';
+import PasswordInput from '@/components/form/password-input';
+import { RequiredMark } from '@/components/form/required-mark';
+import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Spinner } from '@/components/ui/spinner';
 import { store } from '@/routes/login';
 import { request } from '@/routes/password';
 
@@ -85,7 +85,14 @@ export default function Login({ status, canResetPassword }: Props) {
                 )}
             </Form>
 
-            {status && <div className="mt-4 text-center text-sm font-medium text-primary">{status}</div>}
+            {status && (
+                <div
+                    role="status"
+                    className="mt-4 border border-l-4 border-border border-l-primary bg-card px-3 py-2 text-sm text-foreground"
+                >
+                    {status}
+                </div>
+            )}
         </>
     );
 }

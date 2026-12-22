@@ -22,7 +22,7 @@ Number of tags, skills, unused tags (no projects or posts) and categories; skill
 
 - Controllers: `app/Domains/Tags/Controllers/Admin/TagController.php` · routes: `routes/tags.php`
 - Domain: `app/Domains/Tags`, **the reference module**: `Data/TagData` (slug derived from the name, with uniqueness reported on `name`), `Actions/{Create,Update,Delete,Reorder}…`, `Queries/TagQueries` and `SkillGroupsQuery`, `Resources/{Tag,AdminTag}Resource`, `TagCategory`
-- Frontend: `components/custom/tags/*`, `pages/admin/tags/*` (page + its private components), `types/domains/tags.ts`
+- Frontend: `components/tags/*`, `pages/admin/tags/*` (page + its private components), `types/domains/tags.ts`
 
 ## Tests
 

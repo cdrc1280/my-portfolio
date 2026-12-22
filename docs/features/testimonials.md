@@ -25,7 +25,7 @@ Total, published (has permission), featured and hidden counts, plus tips.
 
 - Controllers: `app/Domains/Testimonials/Controllers/Admin/TestimonialController.php` · routes: `routes/testimonials.php`
 - Domain: `app/Domains/Testimonials`: `Data/TestimonialData`, CRUD and reorder actions, `Queries/TestimonialQueries` (admin list, featured for home, one per project), `Resources/{Testimonial,AdminTestimonial}Resource`
-- Frontend: `components/custom/testimonials/*`, `pages/admin/testimonials/*` (page + its private components), `types/domains/testimonials.ts`
+- Frontend: `components/testimonials/*`, `pages/admin/testimonials/*` (page + its private components), `types/domains/testimonials.ts`
 
 ## Tests
 

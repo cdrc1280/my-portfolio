@@ -1,9 +1,9 @@
 import { Head } from '@inertiajs/react';
 import { Lightbulb, Quote } from 'lucide-react';
-import { AdminSplit, SidePanel, StatGrid, TipList } from '@/components/custom/admin-split';
-import { PageHeader } from '@/components/custom/page-header';
-import { SortableCrudList } from '@/components/custom/sortable-crud-list';
-import { Badge } from '@/components/custom/ui/badge';
+import { AdminSplit, SidePanel, StatGrid, TipList } from '@/components/admin/admin-split';
+import { PageHeader } from '@/components/admin/page-header';
+import { SortableCrudList } from '@/components/admin/sortable-crud-list';
+import { Badge } from '@/components/ui/badge';
 import { destroy, index, reorder } from '@/routes/admin/testimonials';
 import type { SelectOption } from '@/types';
 import type { AdminTestimonial } from '@/types/domains/testimonials';

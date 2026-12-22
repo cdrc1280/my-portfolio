@@ -1,14 +1,14 @@
 import { Form, Head } from '@inertiajs/react';
 import { useRef } from 'react';
 import SecurityController from '@/actions/App/Domains/Account/Controllers/Settings/SecurityController';
-import Heading from '@/components/custom/heading';
-import InputError from '@/components/custom/input-error';
-import type { Props as ManageTwoFactorProps } from '@/components/custom/manage-two-factor';
-import ManageTwoFactor from '@/components/custom/manage-two-factor';
-import PasswordInput from '@/components/custom/password-input';
-import { RequiredMark } from '@/components/custom/required-mark';
-import { Button } from '@/components/custom/ui/button';
-import { Label } from '@/components/custom/ui/label';
+import Heading from '@/components/admin/heading';
+import type { Props as ManageTwoFactorProps } from '@/components/admin/manage-two-factor';
+import ManageTwoFactor from '@/components/admin/manage-two-factor';
+import InputError from '@/components/form/input-error';
+import PasswordInput from '@/components/form/password-input';
+import { RequiredMark } from '@/components/form/required-mark';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
 import { edit } from '@/routes/security';
 
 // oxfmt-ignore

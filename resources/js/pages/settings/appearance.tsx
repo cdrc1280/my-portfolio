@@ -1,6 +1,6 @@
 import { Head } from '@inertiajs/react';
-import AppearanceTabs from '@/components/custom/appearance-tabs';
-import Heading from '@/components/custom/heading';
+import Heading from '@/components/admin/heading';
+import AppearanceTabs from '@/components/layout/appearance-tabs';
 import { edit as editAppearance } from '@/routes/appearance';
 
 export default function Appearance() {

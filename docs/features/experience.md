@@ -36,7 +36,7 @@ Career at a glance (years since the earliest start, role / education / certifica
 
 - Controllers: `app/Domains/Experience/Controllers/Admin/CertificateController.php`, `app/Domains/Experience/Controllers/Admin/EducationController.php`, `app/Domains/Experience/Controllers/Admin/ExperienceController.php` · routes: `routes/experience.php`
 - Domain: `app/Domains/Experience`: `Data/{Experience,Education,Certificate}Data` (months cast from `YYYY-MM`), CRUD actions per model, `ReorderCareerHistoryAction`, `Queries/ExperienceQueries`, `Resources/{Experience,AdminExperience,Education,Certificate}Resource` (the public resource hides confidential clients), `EmploymentType`
-- Frontend: `components/custom/experience/*`, `pages/admin/experience/*` (page + its private components), `types/domains/experience.ts`
+- Frontend: `components/experience/*`, `pages/admin/experience/*` (page + its private components), `types/domains/experience.ts`
 
 ## Tests
 

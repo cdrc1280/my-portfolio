@@ -296,7 +296,7 @@
 }
 
 /*
- * Reveals (components/custom/reveal.tsx, animated-logo.tsx): plain CSS, so the public pages need no
+ * Reveals (components/content/reveal.tsx, animated-logo.tsx): plain CSS, so the public pages need no
  * animation library. Only with no-preference: with reduced motion everything is simply shown.
  */
 @media (prefers-reduced-motion: no-preference) {

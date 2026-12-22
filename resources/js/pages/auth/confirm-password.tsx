@@ -1,10 +1,10 @@
 import { Form, Head } from '@inertiajs/react';
-import InputError from '@/components/custom/input-error';
-import PasswordInput from '@/components/custom/password-input';
-import { RequiredMark } from '@/components/custom/required-mark';
-import { Button } from '@/components/custom/ui/button';
-import { Label } from '@/components/custom/ui/label';
-import { Spinner } from '@/components/custom/ui/spinner';
+import InputError from '@/components/form/input-error';
+import PasswordInput from '@/components/form/password-input';
+import { RequiredMark } from '@/components/form/required-mark';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Spinner } from '@/components/ui/spinner';
 import { store } from '@/routes/password/confirm';
 
 export default function ConfirmPassword() {

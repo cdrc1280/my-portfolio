@@ -17,13 +17,13 @@ denser.
   `display=optional` so headlines never re-wrap. No italics (accent words are just `text-primary`).
 - **Shape:** every radius is 0 (`rounded-full` stays for avatars and dots). There are no drop shadows: `shadow-xs/sm`
   render nothing, `shadow-md`+ is a second 1px edge in `--border-strong` (floating menus, dragged rows).
-- **Primitives** are ours in `components/custom/ui/` (ex-shadcn, Radix underneath). Buttons have mono caps labels:
+- **Primitives** are ours in `components/ui/` (ex-shadcn, Radix underneath). Buttons have mono caps labels:
   `default` accent → foreground on hover, `secondary` foreground → accent, `outline` strong edge that fills in,
   `destructive` red outline. Focus is a 2px accent outline, offset 2px, never a soft halo
   (`focus-visible:outline-2 focus-visible:outline-solid`: in Tailwind 4 `outline-none` also sets the style to none,
   so the `outline-solid` is required). Cards are plain hairline boxes with mono caps titles; badges and tech tags
   are mono caps in square boxes.
-- **Spec patterns** (`components/custom/section.tsx`, `spec-list.tsx`):
+- **Spec patterns** (`components/content/section.tsx`, `spec-list.tsx`):
   - `Section`: an opaque `surface` sheet with a title bar (`[01] FEATURED WORK` on the left, `ALL PROJECTS →` on the
     right), then the h2 and content. Sections number themselves through the `section` CSS counter that `main`
     resets; un-numbered labels read `// about` (`SectionLabel`).
@@ -68,7 +68,7 @@ Never put `text-primary` on a `bg-primary/10` tint: in light mode it drops below
 
 ## Forms and errors
 
-- **Fields** use `FormField` (`components/custom/form-field.tsx`): label, required marker, the input, a hint and the
+- **Fields** use `FormField` (`components/form/form-field.tsx`): label, required marker, the input, a hint and the
   inline error. Required fields pass `required`, which shows the marker and sets `aria-required`.
 - **Never the browser's own validation:** every `<form>` sets `noValidate`. Errors come from the server's Data rules and
   appear inline under each field.
@@ -77,5 +77,5 @@ Never put `text-primary` on a `bg-primary/10` tint: in light mode it drops below
   shows the themed error page. A React rendering crash shows a recovery screen (`AppErrorBoundary`), and a network
   failure shows a toast (`useHttpErrorFallback`).
 - **Toasts:** Sonner, top right below the sticky header, 5 seconds, with a close button. Each is a flat panel with a hairline
-  edge, a coloured left rule and icon per type (emerald success, red error, amber warning, accent info), styled in `app.tsx`. A repeated
+  edge, a coloured left rule and icon per type (accent success, red error, amber warning, neutral info), styled in `app.tsx`. A repeated
   flash toast (same type and message) replaces the one on screen instead of stacking.

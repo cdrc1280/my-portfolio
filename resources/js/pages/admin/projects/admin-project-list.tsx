@@ -1,8 +1,8 @@
 import { Link, router } from '@inertiajs/react';
 import { Pencil, Star, Trash2 } from 'lucide-react';
-import { ConfirmDialog } from '@/components/custom/confirm-dialog';
-import { SortableList } from '@/components/custom/sortable-list';
-import { Button } from '@/components/custom/ui/button';
+import { SortableList } from '@/components/admin/sortable-list';
+import { ConfirmDialog } from '@/components/form/confirm-dialog';
+import { Button } from '@/components/ui/button';
 import { useReorder } from '@/hooks/use-reorder';
 import { destroy, edit, reorder } from '@/routes/admin/projects';
 import type { AdminProject } from '@/types/domains/projects';

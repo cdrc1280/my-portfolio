@@ -8,10 +8,10 @@ import {
     SidePanel,
     StatGrid,
     TipList,
-} from '@/components/custom/admin-split';
-import { PageHeader } from '@/components/custom/page-header';
-import { SortableCrudList } from '@/components/custom/sortable-crud-list';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/custom/ui/tabs';
+} from '@/components/admin/admin-split';
+import { PageHeader } from '@/components/admin/page-header';
+import { SortableCrudList } from '@/components/admin/sortable-crud-list';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { formatMonth, formatPeriod, formatYearRange } from '@/lib/format';
 import { destroy as destroyCertificate, reorder as reorderCertificates } from '@/routes/admin/certificates';
 import { destroy as destroyEducation, reorder as reorderEducation } from '@/routes/admin/education';

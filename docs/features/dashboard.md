@@ -22,7 +22,7 @@ The admin landing page: calls, leads, availability, content health, counts, inbo
 
 - Controllers: `app/Domains/Dashboard/Controllers/Admin/DashboardController.php` · routes: `routes/dashboard.php`
 - Domain: `app/Domains/Dashboard/Queries/{DashboardStatsQuery,LeadStatsQuery,ContentHealthQuery}`, `ValueObjects/DashboardStatsData`. The calls and GitHub tiles use the Bookings and GitHub actions, which do HTTP and caching.
-- Frontend: `components/custom/dashboard/*`, `components/custom/github/*`, `types/domains/dashboard.ts`, `types/domains/github.ts`
+- Frontend: `components/dashboard/*`, `components/github/*`, `types/domains/dashboard.ts`, `types/domains/github.ts`
 
 ## Tests
 

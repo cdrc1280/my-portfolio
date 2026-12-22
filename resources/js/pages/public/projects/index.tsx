@@ -1,8 +1,8 @@
-import { PageIntro } from '@/components/custom/page-intro';
-import { ProjectGrid } from '@/components/custom/projects/project-grid';
-import { Reveal } from '@/components/custom/reveal';
-import { containers, surface } from '@/components/custom/section';
-import { Seo } from '@/components/custom/seo';
+import { PageIntro } from '@/components/content/page-intro';
+import { Reveal } from '@/components/content/reveal';
+import { containers, surface } from '@/components/content/section';
+import { Seo } from '@/components/content/seo';
+import { ProjectGrid } from '@/components/projects/project-grid';
 import { cn } from '@/lib/utils';
 import { page as shareCard } from '@/routes/og';
 import type { Tag } from '@/types';

@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
-import { FormDialog } from '@/components/custom/form-dialog';
-import { FormField } from '@/components/custom/form-field';
-import { IconSelect } from '@/components/custom/icon-select';
-import { Input } from '@/components/custom/ui/input';
-import { Textarea } from '@/components/custom/ui/textarea';
+import { FormDialog } from '@/components/form/form-dialog';
+import { FormField } from '@/components/form/form-field';
+import { IconSelect } from '@/components/form/icon-select';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 import { useDialogForm } from '@/hooks/use-dialog-form';
 import { store, update } from '@/routes/admin/services';
 import type { Service } from '@/types/domains/services';
