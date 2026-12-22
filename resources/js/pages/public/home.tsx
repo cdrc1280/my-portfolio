@@ -149,11 +149,8 @@ function Hero({ hasFeatured }: { hasFeatured: boolean }) {
                         className="max-w-4xl font-display text-4xl leading-[1.05] text-foreground sm:text-5xl lg:text-6xl"
                     />
 
-                    {site.short_bio && (
-                        <Reveal immediate delay={0.2}>
-                            <p className="max-w-2xl text-lg leading-relaxed">{site.short_bio}</p>
-                        </Reveal>
-                    )}
+                    {/* No fade-in: this is usually the page's largest text, and an animation from transparent delays LCP. */}
+                    {site.short_bio && <p className="max-w-2xl text-lg leading-relaxed">{site.short_bio}</p>}
 
                     <Reveal immediate delay={0.3} className="flex flex-wrap items-center gap-3 pt-2">
                         <Button asChild size="lg">

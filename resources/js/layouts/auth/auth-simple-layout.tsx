@@ -32,7 +32,7 @@ export default function AuthSimpleLayout({ children, title, description }: AuthL
                 </Link>
                 <Link
                     href={home()}
-                    className="group inline-flex items-center gap-1.5 font-mono text-xs transition-colors duration-150 hover:text-foreground"
+                    className="group relative inline-flex items-center gap-1.5 font-mono text-xs transition-colors duration-150 before:absolute before:inset-x-0 before:-inset-y-1.5 hover:text-foreground"
                 >
                     <ArrowLeft
                         className="size-3.5 transition-transform duration-150 group-hover:-translate-x-0.5"

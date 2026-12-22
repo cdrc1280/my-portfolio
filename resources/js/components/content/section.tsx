@@ -27,9 +27,9 @@ export const surface = 'border border-border bg-background';
 export const panelPadding = 'p-6 sm:p-8 lg:p-10';
 /** A single spec box inside a sheet (service, habit, step); the edge turns to the accent on hover. */
 export const specBox = 'border border-border bg-card p-5 transition-colors duration-150 hover:border-primary sm:p-6';
-/** Mono caps action link (`All projects →`). */
+/** Mono caps action link (`All projects →`); ::before pads the tap area to touch size. */
 export const actionLink =
-    'group inline-flex shrink-0 items-center gap-1.5 font-mono text-xs tracking-[0.08em] text-primary uppercase transition-colors duration-150 hover:text-foreground';
+    'group relative inline-flex shrink-0 items-center gap-1.5 font-mono text-xs tracking-[0.08em] text-primary uppercase transition-colors duration-150 hover:text-foreground before:absolute before:inset-x-0 before:-inset-y-1.5';
 
 type SectionProps = {
     id: string;

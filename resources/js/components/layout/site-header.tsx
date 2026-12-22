@@ -21,7 +21,7 @@ export function SiteHeader({ name }: { name: string }) {
             <div className={cn(containers.page, 'flex h-14 items-center justify-between gap-4')}>
                 <Link
                     href={home()}
-                    className="group flex items-center gap-2 font-mono text-sm leading-none font-medium tracking-tight text-foreground"
+                    className="group flex items-center gap-2 self-stretch font-mono text-sm leading-none font-medium tracking-tight text-foreground"
                 >
                     <AppLogoIcon className="size-5 text-primary transition-transform duration-200 group-hover:-translate-y-px" />
                     {name}

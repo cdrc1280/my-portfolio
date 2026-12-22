@@ -37,12 +37,21 @@ denser.
 - **Admin:** mono page titles (`PageHeader`) and big numbers; panels (`AdminSplit`, `BentoTile`) are hairline boxes
   with a mono caps title bar; stat links turn their edge to the accent on hover; the active sidebar item has an
   accent bar.
+- **Phone menus:** both the public menu (`site-header.tsx`) and the admin sidebar sheet (`app-sidebar.tsx`,
+  `nav-main.tsx` via `useSidebar().isMobile`) open full width up to `max-w-sm`: name and a square close button on
+  top, numbered rows (public pages, or admin groups) with an accent left edge on the current page, and the main
+  action in a footer strip. The sheet overlay is `bg-background/80`, not black.
+- **Touch targets:** at least 24px. Small text links and controls (`actionLink`, project card links, checkbox,
+  switch) grow their hit area with an absolute `::before`/`::after` instead of padding, so the layout doesn't move.
 - **Backdrop and motion:** `GridBackdrop` is a static SVG drafting grid (24px cells, a stronger line every 120px, in
-  `--border`) that fades out towards the bottom; no JavaScript. Headline words rise into place and sections fade up
+  `--border`) that fades out towards the bottom. On fine pointers (not with reduced motion) a second grid in
+  `--primary` shows through a radial mask that follows the cursor (`--spot-x/y`, one rAF-throttled `pointermove`
+  listener). Headline words rise into place and sections fade up
   as they enter: plain CSS (`[data-reveal]`, `.reveal-word`, `.draw-in`, IntersectionObserver in `reveal.tsx`); no
   animation library on public pages. With `prefers-reduced-motion` nothing animates. First-screen content uses
   `<Reveal immediate>` (a CSS animation on load, no JavaScript), so server-rendered text is never hidden until
-  hydration.
+  hydration. The largest first-screen text (the home bio) doesn't fade at all: an element animating from
+  transparent doesn't count for LCP until it shows, which pushed home's LCP to 5.5 s on a throttled phone.
 - **Brand assets:** the strata mark (`app-logo-icon.tsx`, `LOGO_STRATA`) in `currentColor` in the app;
   `favicon.svg`/`.ico` and `apple-touch-icon.png` are orange strata on a graphite square. Share cards
   (`RenderShareCardAction`, JetBrains Mono from `resources/fonts/og`) are graphite with the drafting grid, an orange

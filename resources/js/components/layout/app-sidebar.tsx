@@ -13,11 +13,13 @@ import {
     SquareKanban,
     Tags,
     Wrench,
+    X,
 } from 'lucide-react';
 import { useEffect } from 'react';
 import AppLogo from '@/components/layout/app-logo';
 import { NavFooter } from '@/components/layout/nav-footer';
 import { NavMain } from '@/components/layout/nav-main';
+import { Button } from '@/components/ui/button';
 import {
     Sidebar,
     SidebarContent,
@@ -29,6 +31,7 @@ import {
     SidebarTrigger,
     useSidebar,
 } from '@/components/ui/sidebar';
+import { cn, toUrl } from '@/lib/utils';
 import { home } from '@/routes';
 import { dashboard } from '@/routes/admin';
 import { index as boardIndex } from '@/routes/admin/board';
@@ -80,7 +83,7 @@ const navGroups: NavGroup[] = [
 const footerNavItems: NavItem[] = [{ title: 'View site', href: home(), icon: ExternalLink }];
 
 export function AppSidebar() {
-    const { setOpenMobile } = useSidebar();
+    const { isMobile, setOpenMobile } = useSidebar();
 
     // On phones the sidebar is an off-canvas sheet: close it as soon as a link starts a visit.
     useEffect(() => router.on('start', () => setOpenMobile(false)), [setOpenMobile]);
@@ -90,7 +93,12 @@ export function AppSidebar() {
         <Sidebar collapsible="icon" variant="inset" className="border-r border-sidebar-border">
             {/* Collapse toggle sits right of the name. When the sidebar is icon-only the logo is hidden, so the
                 toggle keeps its place at the top of the icon column. */}
-            <SidebarHeader className="flex-row items-center gap-0 group-data-[collapsible=icon]:justify-center">
+            <SidebarHeader
+                className={cn(
+                    'flex-row items-center gap-0 group-data-[collapsible=icon]:justify-center',
+                    isMobile && 'h-14 shrink-0 gap-3 border-b border-sidebar-border py-0 pr-4 pl-2',
+                )}
+            >
                 <SidebarMenu className="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
@@ -100,16 +108,40 @@ export function AppSidebar() {
                         </SidebarMenuButton>
                     </SidebarMenuItem>
                 </SidebarMenu>
-                <SidebarTrigger className="shrink-0 text-muted-foreground hover:text-foreground" />
+                {isMobile ? (
+                    <Button
+                        variant="outline"
+                        size="icon"
+                        aria-label="Close menu"
+                        tooltip={false}
+                        onClick={() => setOpenMobile(false)}
+                    >
+                        <X className="size-4" aria-hidden />
+                    </Button>
+                ) : (
+                    <SidebarTrigger className="shrink-0 text-muted-foreground hover:text-foreground" />
+                )}
             </SidebarHeader>
 
             <SidebarContent>
                 <NavMain groups={navGroups} />
             </SidebarContent>
 
-            <SidebarFooter>
-                <NavFooter items={footerNavItems} className="mt-auto" />
-            </SidebarFooter>
+            {isMobile ? (
+                <SidebarFooter className="shrink-0 border-t border-sidebar-border bg-card p-4">
+                    {footerNavItems.map((item) => (
+                        <Button key={item.title} asChild variant="outline" className="w-full">
+                            <a href={toUrl(item.href)} target="_blank" rel="noopener noreferrer">
+                                {item.title} {item.icon && <item.icon aria-hidden />}
+                            </a>
+                        </Button>
+                    ))}
+                </SidebarFooter>
+            ) : (
+                <SidebarFooter>
+                    <NavFooter items={footerNavItems} className="mt-auto" />
+                </SidebarFooter>
+            )}
         </Sidebar>
     );
 }

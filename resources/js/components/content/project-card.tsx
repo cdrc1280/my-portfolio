@@ -30,8 +30,9 @@ function hostOf(url: string): string {
     }
 }
 
+/** Small external link; the invisible ::before grows its tap area to touch size without moving the layout. */
 const externalLink =
-    'relative z-10 inline-flex items-center gap-1 text-muted-foreground transition-colors duration-150 hover:text-foreground';
+    'relative z-10 inline-flex items-center gap-1 text-muted-foreground transition-colors duration-150 hover:text-foreground before:absolute before:inset-x-0 before:-inset-y-1.5';
 
 /**
  * Project summary as a spec box: mono header strip (period, private client), title, one-line summary, tech badges and links (case study / live / repo).
