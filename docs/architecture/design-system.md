@@ -50,7 +50,7 @@ denser.
   as they enter: plain CSS (`[data-reveal]`, `.reveal-word`, `.draw-in`, IntersectionObserver in `reveal.tsx`); no
   animation library on public pages. With `prefers-reduced-motion` nothing animates. First-screen content uses
   `<Reveal immediate>` (a CSS animation on load, no JavaScript), so server-rendered text is never hidden until
-  hydration. The largest first-screen text (the home bio) doesn't fade at all: an element animating from
+  hydration. The largest first-screen text (the home bio, the `PageIntro` lead) doesn't fade at all: an element animating from
   transparent doesn't count for LCP until it shows, which pushed home's LCP to 5.5 s on a throttled phone.
 - **Brand assets:** the strata mark (`app-logo-icon.tsx`, `LOGO_STRATA`) in `currentColor` in the app;
   `favicon.svg`/`.ico` and `apple-touch-icon.png` are orange strata on a graphite square. Share cards
