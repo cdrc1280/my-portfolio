@@ -28,10 +28,10 @@ export default function DeleteUser() {
                 title="Delete account"
                 description="Delete your account and all of its resources"
             />
-            <div className="space-y-4 rounded-lg border border-red-100 bg-red-50 p-4 dark:border-red-200/10 dark:bg-red-700/10">
-                <div className="relative space-y-0.5 text-red-600 dark:text-red-100">
-                    <p className="font-medium">Warning</p>
-                    <p className="text-sm">Please proceed with caution, this cannot be undone.</p>
+            <div className="space-y-4 border border-l-4 border-destructive/40 border-l-destructive bg-card p-4">
+                <div className="space-y-0.5">
+                    <p className="font-mono text-xs tracking-[0.08em] text-destructive uppercase">Warning</p>
+                    <p className="text-sm text-foreground">Please proceed with caution, this cannot be undone.</p>
                 </div>
 
                 <ResponsiveDialog>

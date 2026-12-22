@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 
 /**
- * Draws a 1200×630 Open Graph image in the site's spec-sheet theme (graphite, drafting grid, signal-orange
+ * Draws a 1200×630 Open Graph image in the site's spec-sheet theme (graphite, drafting grid, blueprint-cobalt
  * label and logo, JetBrains Mono throughout) and keeps it on the local disk, keyed by its content, so each
  * card is rendered once.
  */
@@ -21,7 +21,7 @@ final class RenderShareCardAction
     public const HEIGHT = 630;
 
     /** Bump to re-render every card after a design change. */
-    private const VERSION = 3;
+    private const VERSION = 4;
 
     private const PADDING = 80;
 
@@ -59,7 +59,7 @@ final class RenderShareCardAction
         $rule = $this->color($image, 0x2C, 0x2E, 0x30);
         $text = $this->color($image, 0xE9, 0xE8, 0xE5);
         $muted = $this->color($image, 0xA6, 0xA4, 0xA0);
-        $accent = $this->color($image, 0xFD, 0x63, 0x24);
+        $accent = $this->color($image, 0x57, 0x8F, 0xFB);
 
         imagefilledrectangle($image, 0, 0, self::WIDTH, self::HEIGHT, $graphite);
 

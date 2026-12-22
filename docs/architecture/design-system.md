@@ -1,14 +1,16 @@
 # Design system ("Engineering spec sheet")
 
-Graphite, near-white text, one signal-orange accent. Monospace headings and labels, a clean grotesk for reading.
+Graphite, near-white text, one blueprint-cobalt accent. Monospace headings and labels, a clean grotesk for reading.
 Square corners, hairline boxes instead of shadows, a static drafting grid behind the content. Dark (graphite) by
 default with a persisted light/dark toggle; light is a cool drafting paper. Admin and login use the same tokens,
 denser.
 
 - **Tokens** live in `resources/css/app.css`. `--primary` is the single accent (CTAs, links, focus rings, active
-  states): `#fd6324` on graphite, a darker `#c83a00` on paper so text keeps 4.5:1. Body copy uses
+  states): `#578ffb` on graphite, a deeper `#025cfe` on paper so text keeps 4.5:1. Body copy uses
   `--muted-foreground`, headings `--foreground`. `--border` is the hairline; `--border-strong` (= `--input`) is the
-  edge of controls. Components never hardcode colours.
+  edge of controls. `--destructive` is for errors and delete actions, `--warning` (amber) only for dots and icons
+  (limited availability, to-dos, warning toasts), never for text. Components never hardcode colours: no
+  Tailwind palette classes (`red-600`, `neutral-200` …); overlays use `bg-background/80`.
 - **Type:** `font-display` and `font-mono` are both JetBrains Mono. `font-display` (headings, big numbers) gets weight
   500 and -0.035em tracking from a base rule; utilities on the element still win. Mono headings run about one size
   smaller than a serif would (hero `text-4xl`→`6xl`, section h2 `text-3xl`→`4xl`, card titles `text-lg`/`xl`).
@@ -53,8 +55,8 @@ denser.
   hydration. The largest first-screen text (the home bio, the `PageIntro` lead) doesn't fade at all: an element animating from
   transparent doesn't count for LCP until it shows, which pushed home's LCP to 5.5 s on a throttled phone.
 - **Brand assets:** the strata mark (`app-logo-icon.tsx`, `LOGO_STRATA`) in `currentColor` in the app;
-  `favicon.svg`/`.ico` and `apple-touch-icon.png` are orange strata on a graphite square. Share cards
-  (`RenderShareCardAction`, JetBrains Mono from `resources/fonts/og`) are graphite with the drafting grid, an orange
+  `favicon.svg`/`.ico` and `apple-touch-icon.png` are cobalt strata on a graphite square. Share cards
+  (`RenderShareCardAction`, JetBrains Mono from `resources/fonts/og`) are graphite with the drafting grid, a cobalt
   `// label` and the mark. Bump the action's `VERSION` after changing the card design.
 - **Bundle:** `vite.config.ts` puts npm code public pages use in `vendor`, shared app code in `shared`, and anything
   only the CMS reaches (traced from the public entries' static imports) in `admin`, so public visitors never
@@ -66,8 +68,8 @@ denser.
 |---|---|---|
 | foreground on background | 16.4:1 | 15.3:1 |
 | muted-foreground on background / muted | 6.2 / 5.6:1 | 7.6 / 6.5:1 |
-| primary on background / card | 4.7 / 4.9:1 | 6.3 / 6.0:1 |
-| primary-foreground on primary | 4.9:1 | 6.3:1 |
+| primary on background / card | 4.8 / 5.1:1 | 6.0 / 5.8:1 |
+| primary-foreground on primary | 5.1:1 | 6.0:1 |
 | destructive on background | 5.6:1 | 6.4:1 |
 | border-strong (controls) on background / card | 3.6 / 3.8:1 | 3.7 / 3.5:1 |
 

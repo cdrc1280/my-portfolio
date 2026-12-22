@@ -26,7 +26,7 @@ export function AdminProjectList({ projects }: { projects: AdminProject[] }) {
                                 {project.title}
                             </Link>
                             {project.is_featured && (
-                                <Star className="size-3.5 fill-current text-amber-500" aria-label="Featured" />
+                                <Star className="size-3.5 fill-current text-primary" aria-label="Featured" />
                             )}
                         </p>
                         <p className="truncate text-sm text-muted-foreground">

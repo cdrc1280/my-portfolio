@@ -28,7 +28,7 @@ export function NavUser() {
                     data-test="user-menu-button"
                 >
                     <Avatar className="size-8 overflow-hidden rounded-full">
-                        <AvatarFallback className="rounded-full bg-neutral-200 text-xs font-medium text-black dark:bg-neutral-700 dark:text-white">
+                        <AvatarFallback className="rounded-none border border-border bg-muted font-mono text-xs font-medium text-foreground">
                             {getInitials(auth.user.name)}
                         </AvatarFallback>
                     </Avatar>

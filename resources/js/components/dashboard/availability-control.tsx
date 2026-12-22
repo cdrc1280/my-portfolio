@@ -13,7 +13,7 @@ import type { AvailabilityControlProps } from '@/types/domains/dashboard';
 
 const dot: Record<AvailabilityStatus, string> = {
     available: 'bg-primary',
-    limited: 'bg-amber-500',
+    limited: 'bg-warning',
     unavailable: 'bg-muted-foreground',
 };
 

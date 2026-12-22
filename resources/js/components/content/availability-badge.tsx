@@ -5,7 +5,7 @@ import type { AvailabilityStatus } from '@/types';
 /** Dot colour per status; only "available" uses the accent. */
 const dot: Record<AvailabilityStatus, string> = {
     available: 'bg-primary',
-    limited: 'bg-amber-500',
+    limited: 'bg-warning',
     unavailable: 'bg-muted-foreground',
 };
 

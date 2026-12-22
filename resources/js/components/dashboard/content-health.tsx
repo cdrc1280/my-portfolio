@@ -25,7 +25,7 @@ export function ContentHealth({ checks }: { checks: HealthCheck[] }) {
                             {check.ok ? (
                                 <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" aria-label="Done" />
                             ) : (
-                                <CircleAlert className="mt-0.5 size-4 shrink-0 text-amber-500" aria-label="To do" />
+                                <CircleAlert className="mt-0.5 size-4 shrink-0 text-warning" aria-label="To do" />
                             )}
                             <span className="min-w-0">
                                 <span className="block text-sm">{check.label}</span>

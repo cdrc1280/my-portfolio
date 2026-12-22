@@ -54,6 +54,7 @@
     --color-accent-foreground: var(--accent-foreground);
 
     --color-destructive: var(--destructive);
+    --color-warning: var(--warning);
     --color-destructive-foreground: var(--destructive-foreground);
 
     --color-border: var(--border);
@@ -82,7 +83,7 @@
 }
 
 /*
- * Theme: "Engineering spec sheet". Graphite (dark, the default) or drafting paper (light), one signal-orange
+ * Theme: "Engineering spec sheet". Graphite (dark, the default) or drafting paper (light), one blueprint-cobalt
  * accent, hairline boxes, square corners. `--primary` IS the accent: primary CTAs, links, focus rings, active
  * states. `--accent` stays the neutral hover surface. Body copy uses `--muted-foreground`; headings use
  * `--foreground`. `--border-strong` is the input/control edge (≥ 3:1, WCAG non-text contrast). Contrast table:
@@ -95,7 +96,7 @@
     --card-foreground: oklch(0.2 0.004 250);
     --popover: oklch(0.985 0.002 100);
     --popover-foreground: oklch(0.2 0.004 250);
-    --primary: oklch(0.555 0.19 40); /* burnt orange #c83a00, 4.7:1 on paper */
+    --primary: oklch(0.545 0.25 262); /* blueprint cobalt #025cfe, 4.8:1 on paper */
     --primary-foreground: oklch(0.985 0.002 100);
     --secondary: oklch(0.93 0.003 100);
     --secondary-foreground: oklch(0.2 0.004 250);
@@ -104,12 +105,13 @@
     --accent: oklch(0.93 0.003 100);
     --accent-foreground: oklch(0.2 0.004 250);
     --destructive: oklch(0.52 0.2 15);
+    --warning: oklch(0.6 0.13 70); /* amber for dots and icons only (3.7:1), never body text */
     --destructive-foreground: oklch(0.52 0.2 15);
     --border: oklch(0.875 0.004 100); /* hairline */
     --border-strong: oklch(0.6 0.005 250);
     --input: oklch(0.6 0.005 250);
-    --ring: oklch(0.555 0.19 40);
-    --chart-1: oklch(0.555 0.19 40);
+    --ring: oklch(0.545 0.25 262);
+    --chart-1: oklch(0.545 0.25 262);
     --chart-2: oklch(0.47 0.006 250);
     --chart-3: oklch(0.6 0.005 250);
     --chart-4: oklch(0.75 0.004 250);
@@ -119,12 +121,12 @@
     --brand-foreground: var(--primary-foreground);
     --sidebar: oklch(0.95 0.003 100);
     --sidebar-foreground: oklch(0.2 0.004 250);
-    --sidebar-primary: oklch(0.555 0.19 40);
+    --sidebar-primary: oklch(0.545 0.25 262);
     --sidebar-primary-foreground: oklch(0.985 0.002 100);
     --sidebar-accent: oklch(0.915 0.003 100);
     --sidebar-accent-foreground: oklch(0.2 0.004 250);
     --sidebar-border: oklch(0.875 0.004 100);
-    --sidebar-ring: oklch(0.555 0.19 40);
+    --sidebar-ring: oklch(0.545 0.25 262);
 }
 
 .dark {
@@ -134,7 +136,7 @@
     --card-foreground: oklch(0.93 0.004 90);
     --popover: oklch(0.205 0.004 250);
     --popover-foreground: oklch(0.93 0.004 90);
-    --primary: oklch(0.69 0.2 40); /* signal orange #fd6324 */
+    --primary: oklch(0.665 0.17 262); /* blueprint cobalt #578ffb, 6:1 on graphite */
     --primary-foreground: oklch(0.18 0.004 250);
     --secondary: oklch(0.245 0.004 250);
     --secondary-foreground: oklch(0.93 0.004 90);
@@ -143,24 +145,25 @@
     --accent: oklch(0.245 0.004 250);
     --accent-foreground: oklch(0.93 0.004 90);
     --destructive: oklch(0.7 0.19 18);
+    --warning: oklch(0.8 0.15 80);
     --destructive-foreground: oklch(0.7 0.19 18);
     --border: oklch(0.3 0.004 250);
     --border-strong: oklch(0.54 0.005 250);
     --input: oklch(0.54 0.005 250);
-    --ring: oklch(0.69 0.2 40);
-    --chart-1: oklch(0.69 0.2 40);
+    --ring: oklch(0.665 0.17 262);
+    --chart-1: oklch(0.665 0.17 262);
     --chart-2: oklch(0.72 0.006 90);
     --chart-3: oklch(0.54 0.005 250);
     --chart-4: oklch(0.4 0.004 250);
     --chart-5: oklch(0.3 0.004 250);
     --sidebar: oklch(0.16 0.004 250);
     --sidebar-foreground: oklch(0.93 0.004 90);
-    --sidebar-primary: oklch(0.69 0.2 40);
+    --sidebar-primary: oklch(0.665 0.17 262);
     --sidebar-primary-foreground: oklch(0.18 0.004 250);
     --sidebar-accent: oklch(0.245 0.004 250);
     --sidebar-accent-foreground: oklch(0.93 0.004 90);
     --sidebar-border: oklch(0.3 0.004 250);
-    --sidebar-ring: oklch(0.69 0.2 40);
+    --sidebar-ring: oklch(0.665 0.17 262);
 }
 
 @layer base {

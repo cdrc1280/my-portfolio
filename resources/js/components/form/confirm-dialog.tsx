@@ -11,7 +11,6 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
-import { buttonVariants } from '@/components/ui/button';
 
 type ConfirmDialogProps = {
     trigger: ReactNode;
@@ -44,7 +43,7 @@ export function ConfirmDialog({
                 <AlertDialogFooter>
                     <AlertDialogCancel>Cancel</AlertDialogCancel>
                     <AlertDialogAction
-                        className={buttonVariants({ variant: destructive ? 'destructive' : 'default' })}
+                        variant={destructive ? 'destructive' : 'default'}
                         onClick={() => {
                             onConfirm();
                             setOpen(false);

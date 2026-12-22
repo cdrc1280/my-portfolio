@@ -38,7 +38,7 @@ On phones (below `md`) the header shows a menu button that opens a full-height s
 
 ## Theme
 
-Dark by default. Light mode uses a paper-grey page (`#f4f4f1`) with slightly lighter cards instead of pure white. The orange accent keeps ≥4.5:1 contrast on it (tokens in `resources/css/app.css`; `theme-color` in `app.blade.php` and `use-appearance.tsx`). The public header and the admin top bar share one setting (`appearance` in localStorage and a cookie), so switching either one switches both; other open tabs follow at once through the `storage` event.
+Dark by default. Light mode uses a paper-grey page (`#f4f4f1`) with slightly lighter cards instead of pure white. The cobalt accent keeps ≥4.5:1 contrast on it (tokens in `resources/css/app.css`; `theme-color` in `app.blade.php` and `use-appearance.tsx`). The public header and the admin top bar share one setting (`appearance` in localStorage and a cookie), so switching either one switches both; other open tabs follow at once through the `storage` event.
 
 All public pages also show the ["Ask about me" assistant](assistant.md) button while it's enabled.
 

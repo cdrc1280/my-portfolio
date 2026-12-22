@@ -29,7 +29,7 @@ const toastClassNames: ToastClassnames = {
         'top-3! right-2! left-auto! translate-x-0! translate-y-0! rounded-none! border-0! bg-transparent! text-muted-foreground! hover:bg-muted! hover:text-foreground!',
     success: 'border-l-primary! [&_[data-icon]]:text-primary',
     error: 'border-l-destructive! [&_[data-icon]]:text-destructive',
-    warning: 'border-l-amber-500! [&_[data-icon]]:text-amber-600 dark:[&_[data-icon]]:text-amber-400',
+    warning: 'border-l-warning! [&_[data-icon]]:text-warning',
     info: 'border-l-foreground! [&_[data-icon]]:text-foreground',
 };
 
